@@ -9,6 +9,7 @@ import TagManager from 'react-gtm-module'
 import '../styles/globals.css'
 import '../styles/ElegantHighlight.css'
 import '../styles/Slider.css'
+import SiteBackground from '../components/SiteBackground'
 import { theme } from '../styles/theme'
 
 const GlobalStyles = css`
@@ -45,7 +46,8 @@ function App({ Component, pageProps }) {
   return (
     <ChakraProvider theme={theme}>
       <Global styles={GlobalStyles} />
-        <Component {...pageProps} />
+      <SiteBackground />
+      <Component {...pageProps} />
     </ChakraProvider>
   );
 }

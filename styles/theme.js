@@ -15,12 +15,12 @@ export const theme = extendTheme({
 		},
 	},
 	styles: {
-		global: (props) => ({
+		global: {
 			body: {
-				background: ["radial-gradient(circle at 0% 0%, rgba(18, 61, 102, 0.95) 0%, rgba(11, 31, 58, 0.72) 24%, rgba(7, 17, 31, 0.35) 45%, rgba(0, 0, 0, 0) 66%), linear-gradient(135deg, #030712 0%, #000000 74%, #000000 100%)", null, null, "radial-gradient(circle at 0% 0%, rgba(18, 61, 102, 0.95) 0%, rgba(11, 31, 58, 0.72) 24%, rgba(7, 17, 31, 0.35) 45%, rgba(0, 0, 0, 0) 66%), linear-gradient(135deg, #030712 0%, #000000 74%, #000000 100%)"],
-				animation: "gradient 15s ease infinite",
-			}
-		 })
+				background: "#030712",
+				isolation: "isolate",
+			},
+		},
 	},
 	fonts: {
 		heading: 'DM Sans, sans-serif',
