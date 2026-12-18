@@ -159,7 +159,7 @@ export default function Home({posts, displayWPNotice, seoData}) {
         <Flex className={styles.hero}>
           <Box className={styles.portraitWrap}>
             <Image
-              src="/souptik-portrait.webp"
+              src="/souptik-portrait.webp?v=3732d280"
               alt="Souptik Datta"
               className={styles.portrait}
             />
