@@ -52,11 +52,17 @@
   width: 100%;
   aspect-ratio: 1;
   border: 1px solid transparent;
+  filter: brightness(1.4) contrast(0.95) saturate(1.06);
 }
 
 .portrait {
   object-fit: cover;
-  filter: brightness(1.4) contrast(0.95) saturate(1.06);
+}
+
+/* The moving amber light behind the portrait supplies the midtones. */
+.portrait[data-brushing] {
+  mix-blend-mode: hard-light;
+  filter: grayscale(1) brightness(1.02) sepia(0.12);
 }
 
 .portraitReveal {

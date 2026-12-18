@@ -2,32 +2,9 @@ import { Image } from '@chakra-ui/react';
 import { useEffect, useRef } from 'react';
 import styles from '../../styles/Home.module.css';
 
-// Twice the largest displayed size. Prepare the print only on first hover.
+// Twice the largest displayed size.
 const SIZE = 600;
 const FADE_MS = 950;
-
-function makePrint(image) {
-  const print = document.createElement('canvas');
-  print.width = print.height = SIZE;
-  const ctx = print.getContext('2d');
-  ctx.drawImage(image, 0, 0, SIZE, SIZE);
-  const pixels = ctx.getImageData(0, 0, SIZE, SIZE);
-  const data = pixels.data;
-
-  // Deep monochrome shadows, fine grain and gold only in warm highlights.
-  const clamp = value => Math.max(0, Math.min(1, value));
-  for (let i = 0; i < data.length; i += 4) {
-    const r = data[i], g = data[i + 1], b = data[i + 2];
-    const light = 0.3 * r + 0.59 * g + 0.11 * b;
-    const tone = 10 + 232 * clamp((light - 26) / 106) + (Math.random() - 0.5) * 16;
-    const sun = clamp((r - 105) / 75) * clamp((r - b - 14) / 42);
-    data[i] = tone + 30 * sun;
-    data[i + 1] = tone - 42 * sun;
-    data[i + 2] = tone - 125 * sun;
-  }
-  ctx.putImageData(pixels, 0, 0);
-  return print;
-}
 
 // Group the bristles into uneven tufts and reuse this tip so it never flickers.
 function makeBrush() {
@@ -56,14 +33,21 @@ function attachBrush(image, canvas) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  let print, brush, tip, frame;
+  // Keep facial detail when the darkest part of the background passes behind it.
+  const x = SIZE * 0.49, y = SIZE * 0.39;
+  const face = ctx.createRadialGradient(x, y, SIZE * 0.04, x, y, SIZE * 0.19);
+  face.addColorStop(0, 'rgba(0, 0, 0, 0.48)');
+  face.addColorStop(1, 'transparent');
+
+  let brush, tip, frame;
   let trail = [];
 
   function paint(now) {
     frame = null;
-    ctx.clearRect(0, 0, SIZE, SIZE);
     trail = trail.filter(mark => now - mark.time < FADE_MS);
-    if (!trail.length && !tip) return;
+    if (!trail.length && !tip) return clear();
+
+    ctx.clearRect(0, 0, SIZE, SIZE);
 
     function stamp(mark, opacity) {
       ctx.save();
@@ -80,19 +64,21 @@ function attachBrush(image, canvas) {
     }
     if (tip) stamp(tip, 1);
 
-    // The brush only supplies alpha. The actual photo always stays registered.
-    ctx.globalCompositeOperation = 'source-in';
-    ctx.drawImage(print, 0, 0);
+    // The full-color photo covers everything except the brush path. Under it
+    // CSS blends the same image with the moving page, even while the tip rests.
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = face;
+    ctx.fillRect(0, 0, SIZE, SIZE);
+    ctx.globalCompositeOperation = 'source-out';
+    ctx.drawImage(image, 0, 0, SIZE, SIZE);
     ctx.globalCompositeOperation = 'source-over';
+    if (!image.hasAttribute('data-brushing')) image.setAttribute('data-brushing', '');
     if (trail.length) frame = requestAnimationFrame(paint);
   }
 
   function move(event) {
     if (!media.matches || event.pointerType !== 'mouse' || !image.naturalWidth) return;
-    if (!print) {
-      print = makePrint(image);
-      brush = makeBrush();
-    }
+    if (!brush) brush = makeBrush();
     const rect = image.getBoundingClientRect();
     const x = (event.clientX - rect.left) * SIZE / rect.width;
     const y = (event.clientY - rect.top) * SIZE / rect.height;
@@ -129,6 +115,7 @@ function attachBrush(image, canvas) {
     cancelAnimationFrame(frame);
     frame = tip = null;
     trail = [];
+    image.removeAttribute('data-brushing');
     ctx.clearRect(0, 0, SIZE, SIZE);
   }
 
