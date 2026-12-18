@@ -76,8 +76,8 @@ const journeyLanes = [
     items: [
       {
         marker: 'June 2026 - present',
-        title: 'Building One More Take',
-        href: 'https://www.instagram.com/one.more.take.co/',
+        title: 'Building One Last Take',
+        href: 'https://www.instagram.com/one.last.take.studio',
         startDate: '2026-06-01',
         endDate: 'present',
         status: 'active',
