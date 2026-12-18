@@ -88,13 +88,13 @@ export default function User({user, displayWPNotice, slug}) {
 					Member since <strong>{registered}</strong>
 				</Box>
 				<Flex flexDirection="row" justifyContent="center" alignItems="center">
-					<Box textAlign="center" className={styles.b_info} width="fit-content" borderRadius="20px" px="10px" py="5px" fontWeight="600" bg="rgba(0, 209, 0, 0.5)">{user?.role?.name}</Box>
+					<Box textAlign="center" className={styles.b_info} width="fit-content" borderRadius="20px" px="10px" py="5px" fontWeight="600" bg="var(--site-tint)">{user?.role?.name}</Box>
 				</Flex>
 				<Box marginTop="30px" display="flex" flexDirection="row" justifyContent="center" alignItems="center">
-					<Image __css={{aspectRatio: '1/1'}} height="96px" boxShadow="0px 0px 36px 0px white" borderRadius="50" src={user?.avatar?.url} alt="User profile picture" />
+					<Image __css={{aspectRatio: '1/1'}} height="96px" boxShadow="0 0 36px rgb(var(--site-apricot) / 35%)" borderRadius="50" src={user?.avatar?.url} alt="User profile picture" />
 				</Box>
 				<Flex marginTop="40px" flexDirection="row" justifyContent="center" alignItems="center">
-					<Box letterSpacing="2.5px" lineHeight="30px" __css={{wordSpacing: "10px"}} textAlign="center" width={["100%", null, null, "50%"]} color="white">
+					<Box letterSpacing="2.5px" lineHeight="30px" __css={{wordSpacing: "10px"}} textAlign="center" width={["100%", null, null, "50%"]} color="var(--site-heading)">
 						{StripTags( user?.description )}
 					</Box>
 				</Flex>
@@ -121,19 +121,19 @@ export default function User({user, displayWPNotice, slug}) {
 							fontSize='16px'
 							padding="15px"
 							fontWeight='600'
-							bg= "#0f5f3a"
-							border='1.5px solid #0f5f3a'
-							color='white'
+							bg= "var(--site-button)"
+							border='1.5px solid var(--site-button)'
+							color='var(--site-heading)'
 							_hover={{
-							bg: "#0b4f31",
+							bg: "var(--site-button-hover)",
 							}}
 							_active={{
-							bg: "#0b4f31",
+							bg: "var(--site-button-hover)",
 							transform: 'scale(0.98)',
 							}}
 							_focus={{
 							boxShadow:
-							'0 0 1px 2px rgba(88, 144, 255, .75), 0 1px 1px rgba(0, 0, 0, .15)',
+							'0 0 0 2px var(--site-accent)',
 							}}
 							isDisabled={!hasMore}
 							isLoading={isLoading}

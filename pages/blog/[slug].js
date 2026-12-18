@@ -24,7 +24,7 @@ export default function Blog({frontend, displayWPNotice, slug}) {
 
 	const authorNameHoverCSS = {
 		textDecoration: "none",
-		textShadow: "0 0 10px white, 0 0 20px white, 0 0 30px white, 0 0 40px white, 0 0 50px white, 0 0 60px white, 0 0 70px white",
+		textShadow: "0 0 16px rgb(var(--site-apricot) / 45%)",
 	}
 
 	let authorName = frontend?.data?.post?.author?.node?.name;

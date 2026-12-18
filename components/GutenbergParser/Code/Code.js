@@ -21,8 +21,8 @@ const Code = ({block, ...props}) => {
 	return (
 		<Box
 		width="100%"
-		border="1px solid white"
-		color="white"
+		border="1px solid var(--site-line)"
+		color="var(--site-text)"
 		pt={ block?.attributes?.style?.spacing?.padding?.top ?? "16px" }
 		pb={ block?.attributes?.style?.spacing?.padding?.bottom ?? "16px" }
 		pr={ block?.attributes?.style?.spacing?.padding?.right ?? "16px" }
@@ -44,7 +44,7 @@ const Code = ({block, ...props}) => {
 		backdropFilter="blur(10px)"
 		transition="background-color 0.2s"
 		_hover={{
-			backgroundColor: "rgba(255, 255, 255, 0.1)"
+			backgroundColor: "var(--site-tint)"
 		}}
 		onMouseOver={() => setDisplayCopyIcon(true)}
 		onMouseLeave={() => {
@@ -61,7 +61,7 @@ const Code = ({block, ...props}) => {
 			alignItems="center"
 			marginRight="20px"
 			borderRadius="5px"
-			background="rgba(255, 255, 255, 0.6)"
+			background="var(--site-hover)"
 			position="absolute"
 			right="0"
 			top="50%"

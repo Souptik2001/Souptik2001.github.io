@@ -23,7 +23,7 @@ export default function BlogList({
         }
         {
           blogs.length === 0 &&
-          <Box color="white" fontSize="20px" textAlign="center">
+          <Box color="var(--site-heading)" fontSize="20px" textAlign="center">
             {emptyMessage}
           </Box>
         }
@@ -36,19 +36,19 @@ export default function BlogList({
           fontSize="16px"
           padding="15px"
           fontWeight="600"
-          bg="#0f5f3a"
-          border="1.5px solid #0f5f3a"
-          color="white"
+          bg="var(--site-button)"
+          border="1.5px solid var(--site-button)"
+          color="var(--site-heading)"
           _hover={{
-            bg: '#0b4f31',
+            bg: 'var(--site-button-hover)',
           }}
           _active={{
-            bg: '#0b4f31',
+            bg: 'var(--site-button-hover)',
             transform: 'scale(0.98)',
           }}
           _focus={{
             boxShadow:
-            '0 0 1px 2px rgba(88, 144, 255, .75), 0 1px 1px rgba(0, 0, 0, .15)',
+            '0 0 0 2px var(--site-accent)',
           }}
           isDisabled={! hasMore}
           isLoading={isLoading}

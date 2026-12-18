@@ -32,8 +32,8 @@
   object-fit: cover;
   filter: brightness(1.4) contrast(0.95) saturate(1.06);
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 24px 80px rgba(18, 61, 102, 0.36);
+  border: 1px solid var(--site-line);
+  box-shadow: 0 24px 80px rgb(199 95 37 / 24%);
 }
 
 .droneGraphic {
@@ -49,7 +49,7 @@
 }
 
 .eyebrow {
-  color: #7dd3fc;
+  color: var(--site-accent);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 4px;
@@ -58,7 +58,7 @@
 }
 
 .heroTitle {
-  color: white;
+  color: var(--site-heading);
   font-size: clamp(42px, 7vw, 84px);
   font-weight: 700;
   line-height: 0.95;
@@ -66,7 +66,7 @@
 }
 
 .heroText {
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--site-text);
   font-size: clamp(17px, 2vw, 21px);
   line-height: 1.75;
   margin-top: 26px;
@@ -81,13 +81,13 @@
 }
 
 .textLink {
-  color: #7dd3fc !important;
+  color: var(--site-accent) !important;
   font-weight: 700;
   text-decoration: none !important;
 }
 
 .textLink:hover {
-  color: #bae6fd !important;
+  color: var(--site-hover) !important;
 }
 
 .section {
@@ -102,7 +102,7 @@
 }
 
 .sectionTitle {
-  color: white;
+  color: var(--site-heading);
   font-size: clamp(30px, 4vw, 48px);
   font-weight: 600;
   line-height: 1.12;
@@ -116,7 +116,8 @@
 }
 
 .postCard {
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: var(--site-surface);
+  border: 1px solid var(--site-line);
   border-radius: 8px;
   color: inherit;
   min-height: 100%;
@@ -125,8 +126,8 @@
 }
 
 .postCard:hover {
-  background: rgba(15, 95, 58, 0.18);
-  border-color: rgba(125, 211, 252, 0.36);
+  background: var(--site-tint);
+  border-color: rgb(var(--site-apricot) / 0.36);
   transform: translateY(-2px);
 }
 
@@ -135,7 +136,7 @@
 }
 
 .postTitle {
-  color: white;
+  color: var(--site-heading);
   font-size: 23px;
   font-weight: 600;
   line-height: 1.22;
@@ -147,11 +148,11 @@
 }
 
 .postTitleLink:hover .postTitle {
-  color: #bae6fd;
+  color: var(--site-hover);
 }
 
 .postMeta {
-  color: rgba(255, 255, 255, 0.62);
+  color: var(--site-muted);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -160,13 +161,13 @@
 }
 
 .postExcerpt {
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--site-text);
   line-height: 1.65;
   margin-top: 18px;
 }
 
 .readPostLink {
-  color: #7dd3fc !important;
+  color: var(--site-accent) !important;
   display: inline-block;
   font-weight: 700;
   margin-top: 20px;
@@ -174,20 +175,21 @@
 }
 
 .readPostLink:hover {
-  color: #bae6fd !important;
+  color: var(--site-hover) !important;
 }
 
 .interestPill {
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: var(--site-surface);
+  border: 1px solid var(--site-line);
   border-radius: 999px;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--site-text);
   font-weight: 700;
   padding: 10px 16px;
 }
 
 .heroPill {
   align-items: center;
-  color: rgba(255, 255, 255, 0.82) !important;
+  color: var(--site-text) !important;
   display: inline-flex;
   gap: 6px;
   text-decoration: none !important;
@@ -195,9 +197,9 @@
 }
 
 .heroPill:hover {
-  background: rgba(15, 95, 58, 0.22);
-  border-color: rgba(125, 211, 252, 0.36);
-  color: white !important;
+  background: var(--site-tint);
+  border-color: rgb(var(--site-apricot) / 0.36);
+  color: var(--site-heading) !important;
   transform: translateY(-1px);
 }
 
@@ -207,7 +209,8 @@
 }
 
 .socialCard {
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: var(--site-surface);
+  border: 1px solid var(--site-line);
   border-radius: 8px;
   display: block;
   padding: 28px;
@@ -216,13 +219,13 @@
 }
 
 .socialCard:hover {
-  background: rgba(15, 95, 58, 0.18);
-  border-color: rgba(125, 211, 252, 0.36);
+  background: var(--site-tint);
+  border-color: rgb(var(--site-apricot) / 0.36);
   transform: translateY(-2px);
 }
 
 .socialLabel {
-  color: #7dd3fc;
+  color: var(--site-accent);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -231,7 +234,7 @@
 
 .socialTitle {
   align-items: baseline;
-  color: white;
+  color: var(--site-heading);
   display: flex;
   font-size: clamp(24px, 3vw, 34px);
   font-weight: 600;
@@ -245,7 +248,7 @@
   display: inline-block;
   flex: 0 0 auto;
   height: 14px;
-  stroke: currentColor;
+  stroke: var(--site-accent);
   transform: translateY(-1px);
   transition: transform 0.2s ease;
   width: 14px;
@@ -259,7 +262,7 @@
 
 
 .socialDescription {
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--site-text);
   line-height: 1.7;
   margin-top: 18px;
 }
@@ -271,12 +274,12 @@
 }
 
 .journeyLane {
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 1px solid var(--site-line);
   padding-top: 22px;
 }
 
 .journeyLaneTitle {
-  color: white;
+  color: var(--site-heading);
   font-size: 19px !important;
   font-weight: 700;
   letter-spacing: 2px;
@@ -288,7 +291,7 @@
 }
 
 .journeyItem {
-  border-left: 1px solid rgba(125, 211, 252, 0.32);
+  border-left: 1px solid rgb(var(--site-apricot) / 0.32);
   display: block;
   padding: 0 0 30px 22px;
   position: relative;
@@ -301,12 +304,12 @@
 }
 
 .journeyItemLink:hover .journeyTitle {
-  color: #bae6fd;
-  text-shadow: 0 0 18px rgba(125, 211, 252, 0.34);
+  color: var(--site-hover);
+  text-shadow: 0 0 18px rgb(var(--site-apricot) / 0.34);
 }
 
 .journeyItem::before {
-  background: #7dd3fc;
+  background: var(--site-accent);
   border-radius: 999px;
   content: "";
   height: 13px;
@@ -319,16 +322,16 @@
 }
 
 .journeyItemInactive::before {
-  background: #030712;
-  border: 2px solid #7dd3fc;
+  background: var(--site-bg);
+  border: 2px solid var(--site-accent);
   height: 13px;
   width: 13px;
 }
 
 .journeyItem::after {
-  border: 1px solid rgba(125, 211, 252, 0.62);
+  border: 1px solid rgb(var(--site-apricot) / 0.62);
   border-radius: 999px;
-  box-shadow: 0 0 0 9px rgba(125, 211, 252, 0.16);
+  box-shadow: 0 0 0 9px rgb(var(--site-apricot) / 0.16);
   content: "";
   height: 20px;
   left: 0;
@@ -344,8 +347,8 @@
 
 .journeyItemInactive::after {
   animation: none;
-  background: #030712;
-  border: 1px solid rgba(125, 211, 252, 0.3);
+  background: var(--site-bg);
+  border: 1px solid rgb(var(--site-apricot) / 0.3);
   box-shadow: none;
   height: 21px;
   opacity: 1;
@@ -354,26 +357,26 @@
 
 @keyframes journeyRipple {
   0% {
-    box-shadow: 0 0 0 5px rgba(125, 211, 252, 0.18);
+    box-shadow: 0 0 0 5px rgb(var(--site-apricot) / 0.18);
     opacity: 0.72;
     transform: translate(-50%, -50%) scale(0.85);
   }
 
   70% {
-    box-shadow: 0 0 0 11px rgba(125, 211, 252, 0.04);
+    box-shadow: 0 0 0 11px rgb(var(--site-apricot) / 0.04);
     opacity: 0.08;
     transform: translate(-50%, -50%) scale(1.65);
   }
 
   100% {
-    box-shadow: 0 0 0 11px rgba(125, 211, 252, 0);
+    box-shadow: 0 0 0 11px rgb(var(--site-apricot) / 0);
     opacity: 0;
     transform: translate(-50%, -50%) scale(1.65);
   }
 }
 
 .journeyMarker {
-  color: #7dd3fc;
+  color: var(--site-accent);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -381,23 +384,23 @@
 }
 
 .journeyTitle {
-  color: white;
+  color: var(--site-heading);
   font-size: 18px !important;
   font-weight: 600;
 }
 
 .journeyTitleRow {
   align-items: center;
-  color: white;
+  color: var(--site-heading);
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 8px;
 }
 
 .journeyDuration {
-  border: 1px solid rgba(125, 211, 252, 0.24);
+  border: 1px solid rgb(var(--site-apricot) / 0.24);
   border-radius: 999px;
-  color: rgba(255, 255, 255, 0.76);
+  color: var(--site-text);
   font-size: 12px;
   font-weight: 700;
   line-height: 1;
@@ -418,7 +421,7 @@
 }
 
 .clapboardBody {
-  filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.16));
+  filter: drop-shadow(0 0 8px rgb(var(--site-apricot) / 0.16));
 }
 
 .clapboardImpactMarks {
@@ -429,7 +432,7 @@
 }
 
 .clapboardImpactMark {
-  stroke: #7dd3fc;
+  stroke: var(--site-accent);
   stroke-linecap: round;
   stroke-width: 2;
 }
@@ -492,13 +495,13 @@
 }
 
 .journeyDescription {
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--site-text);
   line-height: 1.7;
   margin-top: 10px;
 }
 
 .journeyDescriptionList {
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--site-text);
   line-height: 1.7;
   margin-top: 10px;
   padding-left: 18px;
@@ -564,6 +567,7 @@
   }
 
   .postCard {
+  background: var(--site-surface);
     padding: 20px;
   }
 

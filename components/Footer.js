@@ -43,11 +43,11 @@ const Footer = (props) => {
 		<Flex className="footer" width="100%" flexDirection="column" justifyContent="center" alignItems="center" {...props}>
 			<Box
 			width="15%"
-			border="0.5px solid rgba(255, 255, 255, 0.4)"
+			border="0.5px solid var(--site-line)"
 			mb="40px"
 			></Box>
 			<Flex className="newsletter-subscribe" mb="20px" textAlign="center" width="100%" flexDirection={["column", null, null, null, "row"]} justifyContent="space-between" alignItems="center">
-				<Box textAlign="center" width={["100%", null, null, null, "100%"]} fontWeight="300" fontSize="16px" lineHeight="32px" color="white" letterSpacing="3px">
+				<Box textAlign="center" width={["100%", null, null, null, "100%"]} fontWeight="300" fontSize="16px" lineHeight="32px" color="var(--site-text)" letterSpacing="3px">
 					<em>Should we send you a notification when new blogs are published?</em>
 					<br/>
 					{/* @TODO: Make this link dynamic */}
@@ -55,7 +55,7 @@ const Footer = (props) => {
 				</Box>
 			</Flex>
 			<Flex textAlign="center" width="100%" flexDirection={["column", null, null, null, "row"]} justifyContent="space-between" alignItems="center">
-				<Box textAlign="center" width={["100%", null, null, null, "100%"]} fontWeight="600" fontSize="16px" lineHeight="32px" color="white">
+				<Box textAlign="center" width={["100%", null, null, null, "100%"]} fontWeight="600" fontSize="16px" lineHeight="32px" color="var(--site-text)">
 					Built with 💻 by <Link isExternal href="https://www.linkedin.com/in/souptik-datta/">Souptik</Link>
 				</Box>
 			</Flex>

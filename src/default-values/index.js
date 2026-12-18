@@ -6,7 +6,7 @@ export const STYLE = {
 		lineHeight: "1"
 	},
 	color:{
-		text: "white",
+		text: "var(--site-text)",
 		background: "black"
 	},
 	border:{
@@ -30,8 +30,8 @@ export const BUTTON_STYLE = {
 		lineHeight: "1"
 	},
 	color:{
-		text: "white",
-		background: "black"
+		text: "var(--site-heading)",
+		background: "var(--site-button)"
 	},
 	border:{
 		radius: "0px"
@@ -56,7 +56,7 @@ export const H_STYLE = {
 			lineHeight: "105.6px"
 		},
 		color:{
-			text: "white",
+			text: "var(--site-heading)",
 			background: "black"
 		},
 		border:{
@@ -79,7 +79,7 @@ export const H_STYLE = {
 			lineHeight: "62.4px"
 		},
 		color:{
-			text: "white",
+			text: "var(--site-heading)",
 			background: "black"
 		},
 		border:{
@@ -102,7 +102,7 @@ export const H_STYLE = {
 			lineHeight: "41.6px"
 		},
 		color:{
-			text: "white",
+			text: "var(--site-heading)",
 			background: "black"
 		},
 		border:{
@@ -125,7 +125,7 @@ export const H_STYLE = {
 			lineHeight: "31.2px"
 		},
 		color:{
-			text: "white",
+			text: "var(--site-heading)",
 			background: "black"
 		},
 		border:{
@@ -148,7 +148,7 @@ export const H_STYLE = {
 			lineHeight: "23.4px"
 		},
 		color:{
-			text: "white",
+			text: "var(--site-heading)",
 			background: "black"
 		},
 		border:{
@@ -171,7 +171,7 @@ export const H_STYLE = {
 			lineHeight: "20.8px"
 		},
 		color:{
-			text: "white",
+			text: "var(--site-heading)",
 			background: "black"
 		},
 		border:{
@@ -197,7 +197,7 @@ export const P_STYLE = {
 		lineHeight: "34px"
 	},
 	color:{
-		text: "white",
+		text: "var(--site-text)",
 		background: "black"
 	},
 	border:{

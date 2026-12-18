@@ -365,15 +365,15 @@ export default function Home({posts, displayWPNotice, seoData}) {
                                   <line className={styles.clapboardImpactMark} x1="38" y1="20" x2="45" y2="24" />
                                 </g>
                                 <g className={styles.clapboardTop}>
-                                  <path d="M7 6.5H33V13.5H7Z" fill="#020617" stroke="rgba(255,255,255,0.92)" strokeWidth="1.5" strokeLinejoin="round" />
-                                  <path d="M9 13.5L14 6.5" stroke="#7dd3fc" strokeWidth="3" strokeLinecap="round" />
-                                  <path d="M19 13.5L24 6.5" stroke="#7dd3fc" strokeWidth="3" strokeLinecap="round" />
-                                  <path d="M29 13.5L33 8" stroke="#7dd3fc" strokeWidth="3" strokeLinecap="round" />
+                                  <path d="M7 6.5H33V13.5H7Z" fill="var(--site-bg)" stroke="var(--site-heading)" strokeWidth="1.5" strokeLinejoin="round" />
+                                  <path d="M9 13.5L14 6.5" stroke="var(--site-accent)" strokeWidth="3" strokeLinecap="round" />
+                                  <path d="M19 13.5L24 6.5" stroke="var(--site-accent)" strokeWidth="3" strokeLinecap="round" />
+                                  <path d="M29 13.5L33 8" stroke="var(--site-accent)" strokeWidth="3" strokeLinecap="round" />
                                 </g>
                                 <g className={styles.clapboardBody}>
-                                  <path d="M8 13H32V29H8Z" fill="#020617" stroke="rgba(255,255,255,0.92)" strokeWidth="1.5" strokeLinejoin="round" />
-                                  <path d="M13 19H27" stroke="#7dd3fc" strokeWidth="2" strokeLinecap="round" />
-                                  <path d="M13 24H23" stroke="rgba(255,255,255,0.86)" strokeWidth="2" strokeLinecap="round" />
+                                  <path d="M8 13H32V29H8Z" fill="var(--site-bg)" stroke="var(--site-heading)" strokeWidth="1.5" strokeLinejoin="round" />
+                                  <path d="M13 19H27" stroke="var(--site-accent)" strokeWidth="2" strokeLinecap="round" />
+                                  <path d="M13 24H23" stroke="var(--site-text)" strokeWidth="2" strokeLinecap="round" />
                                 </g>
                               </svg>
                             }

@@ -1,5 +1,22 @@
 @import 'nprogress/nprogress.css';
 
+:root {
+  color-scheme: dark;
+  --site-bg: #120f10;
+  --site-bar: rgb(19 14 13 / 85%);
+  --site-heading: #fff5e9;
+  --site-text: #ead9c9;
+  --site-muted: #ceb9a9;
+  --site-apricot: 255 177 123;
+  --site-accent: rgb(var(--site-apricot));
+  --site-hover: #ffdbb5;
+  --site-line: rgb(255 201 152 / 24%);
+  --site-surface: rgb(255 188 128 / 5%);
+  --site-tint: rgb(var(--site-apricot) / 11%);
+  --site-button: #883f23;
+  --site-button-hover: #a34d28;
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -21,8 +38,8 @@ a {
 .notice a,
 .footer a,
 .container a {
-  color: #7dd3fc;
-  transition: color 1s, text-shadow 0.5s;
+  color: var(--site-accent);
+  transition: color 0.2s, text-shadow 0.3s;
 }
 
 .newsletter-subscribe a,
@@ -33,7 +50,21 @@ a {
 .notice a:hover,
 .footer a:hover,
 .container a:hover {
-  color: #bae6fd;
+  color: var(--site-hover);
+}
+
+.container p a,
+.container li a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-color: rgb(var(--site-apricot) / 55%);
+}
+
+.content-main a:focus-visible,
+.content-main button:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 4px;
+  box-shadow: none;
 }
 
 * {
@@ -52,37 +83,42 @@ a {
 
   /* Track */
   ::-webkit-scrollbar-track {
-    background: #f1f1f1;
+    background: var(--site-bg);
   }
 
   /* Handle */
   ::-webkit-scrollbar-thumb {
-    background: #888888;
+    background: #89634f;
   }
 
   /* Handle on hover */
   ::-webkit-scrollbar-thumb:hover {
-    background: #555;
+    background: var(--site-accent);
   }
 }
 
 code:not(.no-code-style) {
-  background-color: rgba(255, 0, 0, 0.05);
-  border: 1px solid rgba(255, 0, 0, 0.5);
+  background-color: var(--site-tint);
+  border: 1px solid var(--site-line);
   border-radius: 5px;
   padding: 0px 5px;
   font-size: 16px;
 }
 
-::-moz-selection {
-  background: #2eff2748;
-}
-
 ::selection {
-  background: #2eff2748;
+  background: var(--site-hover);
+  color: var(--site-bg);
 }
 
 #nprogress .bar {
-  background: #f1f1f1;
-  box-shadow: 0px 0px 20px 2px rgb(228, 255, 255);
+  background: var(--site-accent);
+}
+
+#nprogress .peg {
+  box-shadow: 0 0 10px var(--site-accent), 0 0 5px var(--site-accent);
+}
+
+#nprogress .spinner-icon {
+  border-top-color: var(--site-accent);
+  border-left-color: var(--site-accent);
 }

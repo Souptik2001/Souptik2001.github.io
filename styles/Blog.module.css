@@ -3,7 +3,7 @@
 	letter-spacing: 5px;
 	word-spacing: 10px;
 	font-weight: 500;
-	color: white;
+	color: var(--site-heading);
   }
 
 .b_info {
@@ -12,7 +12,7 @@
 	letter-spacing: 5px;
 	word-spacing: 10px;
 	margin-top: 15px;
-	color: rgba(255, 255, 255, 0.72);
+	color: var(--site-text);
 }
 
 .b_body {
@@ -20,9 +20,9 @@
 	letter-spacing: 5px;
 	word-spacing: 10px;
 	padding-left: 30px;
-	border-left: 8px solid rgba(255, 255, 255, 0.24);
+	border-left: 8px solid var(--site-line);
 	margin-top: 30px;
-	color: white;
+	color: var(--site-text);
 }
 
 .b_categories {

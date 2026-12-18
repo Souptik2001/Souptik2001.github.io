@@ -23,7 +23,7 @@ const CloseIcon = () => (
   <svg width="24" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
     <title>Close</title>
     <path
-      fill="white"
+      fill="var(--site-heading)"
       d="M9.00023 7.58599L13.9502 2.63599L15.3642 4.04999L10.4142 8.99999L15.3642 13.95L13.9502 15.364L9.00023 10.414L4.05023 15.364L2.63623 13.95L7.58623 8.99999L2.63623 4.04999L4.05023 2.63599L9.00023 7.58599Z"
     />
   </svg>
@@ -34,7 +34,7 @@ const MenuIcon = () => (
     width="24px"
     viewBox="0 0 20 20"
     xmlns="http://www.w3.org/2000/svg"
-    fill="white"
+    fill="var(--site-heading)"
   >
     <title>Menu</title>
     <path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z" />
@@ -59,9 +59,9 @@ const MenuItem = ({ children, isLast, to = "/", ...rest }) => {
     <ChakraLink
     fontWeight="600"
     style={{textDecoration: "none"}}
-    color="rgba(255, 255, 255, 0.68)"
+    color="var(--site-text)"
     _hover={{
-      color: "rgba(255, 255, 255, 0.9)"
+      color: "var(--site-hover)"
     }}
     {...rest}>
       <Text display="block">
@@ -94,11 +94,11 @@ const MenuLinks = ({ isOpen, ...props }) => {
         direction={["column", "column", "row", "row"]}
         pt={[4, 4, 0, 0]}
       >
-        <MenuItem to="/blogs" color={(currentRoute === 'blogs') ? "white" : "rgba(255, 255, 255, 0.68)"}>Blogs</MenuItem>
-        <MenuItem to="/engineering-notes" color={(currentRoute === 'engineering-notes') ? "white" : "rgba(255, 255, 255, 0.68)"}>Engineering Notes</MenuItem>
-        <MenuItem to="/tiny-machines" color={(currentRoute === 'tiny-machines') ? "white" : "rgba(255, 255, 255, 0.68)"}>Tiny Machines</MenuItem>
-        <MenuItem to="/fpv-logbook" color={(currentRoute === 'fpv-logbook') ? "white" : "rgba(255, 255, 255, 0.68)"}>FPV Logbook</MenuItem>
-        <MenuItem to="/frames-and-stories" color={(currentRoute === 'frames-and-stories') ? "white" : "rgba(255, 255, 255, 0.68)"}>Frames & Stories</MenuItem>
+        <MenuItem to="/blogs" color={(currentRoute === 'blogs') ? "var(--site-accent)" : "var(--site-text)"}>Blogs</MenuItem>
+        <MenuItem to="/engineering-notes" color={(currentRoute === 'engineering-notes') ? "var(--site-accent)" : "var(--site-text)"}>Engineering Notes</MenuItem>
+        <MenuItem to="/tiny-machines" color={(currentRoute === 'tiny-machines') ? "var(--site-accent)" : "var(--site-text)"}>Tiny Machines</MenuItem>
+        <MenuItem to="/fpv-logbook" color={(currentRoute === 'fpv-logbook') ? "var(--site-accent)" : "var(--site-text)"}>FPV Logbook</MenuItem>
+        <MenuItem to="/frames-and-stories" color={(currentRoute === 'frames-and-stories') ? "var(--site-accent)" : "var(--site-text)"}>Frames & Stories</MenuItem>
       </Stack>
     </Box>
   );
@@ -117,8 +117,8 @@ const NavBarContainer = ({ children, ...props }) => {
       px={["15px", null, null, "92px"]}
       py={5}
       marginBottom={["46px", null, "70px"]}
-      borderBottom="1px solid rgba(255, 255, 255, 0.2)"
-      background="rgba(0, 0, 0, 0.72)"
+      borderBottom="1px solid var(--site-line)"
+      background="var(--site-bar)"
       backdropFilter="blur(6px)"
       {...props}
     >

@@ -1,16 +1,16 @@
 .blog {
-	border-top: 1px solid rgba(255, 255, 255, 0.24);
-	border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+	border-top: 1px solid var(--site-line);
+	border-bottom: 1px solid var(--site-line);
 	padding: 40px;
 	cursor: pointer;
 	transition: background-color, border-radius, backdrop-filter, -webkit-backdrop-filter;
 	transition-duration: 1s;
-	background-color: rgba(15, 95, 58, 0.08);
+	background-color: var(--site-surface);
 	border-radius: 15px;
 }
 
 .blog:hover {
-	background-color: rgba(15, 95, 58, 0.22);
+	background-color: var(--site-tint);
 	border-radius: 30px;
 
 	-webkit-backdrop-filter: blur(4px);
@@ -22,7 +22,7 @@
 	letter-spacing: 5px;
 	word-spacing: 10px;
 	font-weight: 500;
-	color: white;
+	color: var(--site-heading);
 }
 
 .b_info {
@@ -31,16 +31,16 @@
 	letter-spacing: 5px;
 	word-spacing: 10px;
 	margin-top: 15px;
-	color: rgba(255, 255, 255, 0.72);
+	color: var(--site-text);
 }
 
 .b_body {
 	text-align: center;
 	letter-spacing: 5px;
 	word-spacing: 10px;
-	border-left: 8px solid rgba(255, 255, 255, 0.24);
+	border-left: 8px solid var(--site-line);
 	margin-top: 30px;
-	color: white;
+	color: var(--site-text);
 }
 
 @media (max-width: 550px) {

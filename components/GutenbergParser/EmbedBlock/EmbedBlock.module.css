@@ -7,8 +7,8 @@
 
 .embedFrame {
   aspect-ratio: var(--embed-aspect-ratio);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--site-surface);
+  border: 1px solid var(--site-line);
   border-radius: 10px;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
   max-width: min(920px, 100%);
@@ -20,7 +20,7 @@
 .loader {
   align-items: center;
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(125, 211, 252, 0.12), rgba(255, 255, 255, 0.06));
+    linear-gradient(90deg, var(--site-surface), rgb(var(--site-apricot) / 0.12), var(--site-surface));
   display: flex;
   inset: 0;
   justify-content: center;
@@ -30,7 +30,7 @@
 
 .loader::before {
   animation: embedShimmer 1.4s ease-in-out infinite;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  background: linear-gradient(90deg, transparent, var(--site-line), transparent);
   content: "";
   height: 100%;
   left: -45%;
@@ -41,9 +41,9 @@
 
 .loaderPulse {
   animation: embedPulse 1.2s ease-in-out infinite;
-  border: 1px solid rgba(125, 211, 252, 0.38);
+  border: 1px solid rgb(var(--site-apricot) / 0.38);
   border-radius: 999px;
-  box-shadow: 0 0 0 10px rgba(125, 211, 252, 0.08);
+  box-shadow: 0 0 0 10px rgb(var(--site-apricot) / 0.08);
   height: 42px;
   width: 42px;
 }

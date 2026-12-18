@@ -9,13 +9,13 @@ const Notice = ({ children, ...props }) => {
 		letterSpacing="4px"
 		wordSpacing="12px"
 		fontSize="13px"
-		color={"white"}
+		color="var(--site-text)"
 		position="sticky"
 		top="0"
 		px={["15px", null, null, "92px"]}
 		py={2}
-		borderBottom="1px solid rgba(255, 255, 255, 0.2)"
-		background="rgba(0, 0, 0, 0.72)"
+		borderBottom="1px solid var(--site-line)"
+		background="var(--site-bar)"
 		backdropFilter="blur(6px)"
 		textAlign="center"
 		zIndex={20}

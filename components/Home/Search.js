@@ -25,25 +25,25 @@ export default function Search({ setSearchTerm, updateBlogs, setNextCursor, setI
 			>
 				<Icon
 					as={FaSearch}
-					color="white"
+					color="var(--site-accent)"
 				/>
 			</InputLeftElement>
 			<Input
 				placeholder="Search..."
 				_placeholder={{
 					opacity: 1,
-					color: 'white'
+					color: 'var(--site-muted)'
 				}}
 				size="lg"
 				type="text"
-				color="white"
-				background="rgba(0, 0, 0, 0.4)"
+				color="var(--site-heading)"
+				background="var(--site-surface)"
 				backdropBlur="4px"
 				_hover={{
-					bg: "rgba(0, 0, 0, 0.5)"
+					bg: "var(--site-tint)"
 				}}
-				borderColor="#ffffff8c"
-				focusBorderColor="#ffffff8c"
+				borderColor="var(--site-line)"
+				focusBorderColor="var(--site-accent)"
 				onChange={(event) => {
 					debounce( () => { search(event.target.value) }, 300 )();
 				}}

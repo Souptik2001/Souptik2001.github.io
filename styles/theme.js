@@ -1,6 +1,9 @@
 import { extendTheme } from "@chakra-ui/react";
 
 export const theme = extendTheme({
+	shadows: {
+		outline: "0 0 0 2px var(--site-accent)",
+	},
 	colors: {
 		primary: {
 			1: "#D67648",
@@ -17,7 +20,8 @@ export const theme = extendTheme({
 	styles: {
 		global: {
 			body: {
-				background: "#030712",
+				background: "var(--site-bg)",
+				color: "var(--site-text)",
 				isolation: "isolate",
 			},
 		},

@@ -205,15 +205,15 @@ const ParseBlock = ({blocks, depth, searchComponent, extra}) => {
 					lineHeight='1.2'
 					fontSize={style}
 					fontWeight='500'
-					borderColor='#ccd0d5'
-					_hover={{ bg: "#3F6DD1" }}
+					borderColor='var(--site-line)'
+					_hover={{ bg: "var(--site-button-hover)" }}
 					_active={{
-						bg: "#3F6DD1",
+						bg: "var(--site-button-hover)",
 						transform: 'scale(0.98)',
 					}}
 					_focus={{
 						boxShadow:
-						'0 0 1px 2px rgba(88, 144, 255, .75), 0 1px 1px rgba(0, 0, 0, .15)',
+						'0 0 0 2px var(--site-accent)',
 					}}
 					mb={customAttributes.mb} mt={customAttributes.mt} mr={customAttributes.mr} ml={customAttributes.ml} pl={customAttributes.pl} pr={customAttributes.pr} pt={customAttributes.pt} pb={customAttributes.pb}
 					link={block.attributes.url ?? "#"}
