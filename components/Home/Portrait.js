@@ -6,7 +6,7 @@ import styles from '../../styles/Home.module.css';
 const SIZE = 600;
 const FADE_MS = 950;
 
-const CELL = 15;
+const CELL = 10;
 const COUNT = SIZE / CELL;
 
 // Vary the edge and fade once per tile so a stationary pointer never flickers.
