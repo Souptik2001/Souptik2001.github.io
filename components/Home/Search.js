@@ -43,7 +43,10 @@ export default function Search({ setSearchTerm, updateBlogs, setNextCursor, setI
 					bg: "var(--site-tint)"
 				}}
 				borderColor="var(--site-line)"
-				focusBorderColor="var(--site-accent)"
+				_focusVisible={{
+					borderColor: "var(--site-accent)",
+					boxShadow: "0 0 0 1px var(--site-accent)"
+				}}
 				onChange={(event) => {
 					debounce( () => { search(event.target.value) }, 300 )();
 				}}
