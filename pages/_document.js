@@ -4,7 +4,8 @@ export default function Document() {
   return (
     <Html>
       <Head>
-        <link rel="icon" href="/icon.webp" />
+        <link rel="icon" href="/sun-s.png" type="image/png" sizes="48x48" />
+        <link rel="icon" href="/sun-s.svg" type="image/svg+xml" sizes="any" />
       </Head>
       <body>
         <Main />

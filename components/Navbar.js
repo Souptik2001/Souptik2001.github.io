@@ -1,4 +1,4 @@
-import { Box, Flex, Link as ChakraLink, Stack, Text } from "@chakra-ui/react";
+import { Box, Flex, Image, Link as ChakraLink, Stack, Text } from "@chakra-ui/react";
 import Link from 'next/link';
 import { useRouter } from "next/router";
 import { useState } from "react";
@@ -11,7 +11,9 @@ const NavBar = (props) => {
   return (
     <NavBarContainer textAlign="center" zIndex="20" {...props}>
       <LogoAndToggleIconContainer zIndex="10">
-        <Link style={{textDecoration: "none"}} href="/"><Box fontSize="30px" cursor="pointer">✍</Box></Link>
+        <Link href="/">
+          <Image src="/sun-s.svg" alt="Souptik Datta home" boxSize="45px" padding="3px" />
+        </Link>
         <MenuToggle width={["25%", null, "auto"]} toggle={toggle} isOpen={isOpen} />
       </LogoAndToggleIconContainer>
       <MenuLinks isOpen={isOpen} zIndex="10" />
