@@ -12,14 +12,34 @@
 .portraitWrap {
   flex: 0 0 clamp(180px, 24vw, 300px);
   position: relative;
+  border-radius: 50%;
+  box-shadow: -22px -16px 64px -12px rgb(255 151 72 / 32%);
 }
 
-/* Follow the sunlit cheek and hairline without softening the rest of the photo. */
+.portraitWrap::before,
 .portraitWrap::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
+}
+
+/* Fade the photo and the vignette together, leaving the drone outside the mask. */
+.portrait,
+.portraitWrap::before {
+  border-radius: inherit;
+  mask-image: radial-gradient(circle closest-side, black 94%, rgb(0 0 0 / 75%) 98%, transparent);
+}
+
+.portraitWrap::before {
+  z-index: 1;
+  background: radial-gradient(circle closest-side,
+    transparent 44%, rgb(74 35 16 / 14%) 68%, rgb(39 19 13 / 48%) 100%);
+}
+
+/* Follow the sunlit cheek and hairline without softening the rest of the photo. */
+.portraitWrap::after {
+  z-index: 2;
   mix-blend-mode: screen;
   background:
     radial-gradient(ellipse 5% 11% at 41.5% 39%, rgba(255, 185, 94, 0.42), transparent),
@@ -31,13 +51,13 @@
   aspect-ratio: 1;
   object-fit: cover;
   filter: brightness(1.4) contrast(0.95) saturate(1.06);
-  border-radius: 50%;
-  border: 1px solid var(--site-line);
-  box-shadow: 0 24px 80px rgb(199 95 37 / 24%);
+  border: 1px solid transparent;
 }
 
 .droneGraphic {
   position: absolute;
+  z-index: 3;
+  filter: hue-rotate(202deg) saturate(0.8) sepia(0.2) brightness(0.94);
   right: -58px;
   top: 20%;
   width: clamp(92px, 10vw, 136px);
