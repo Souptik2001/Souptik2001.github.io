@@ -6,7 +6,7 @@ import styles from '../../styles/Home.module.css';
 const SIZE = 600;
 const FADE_MS = 950;
 
-const CELL = 20;
+const CELL = 15;
 const COUNT = SIZE / CELL;
 
 // Vary the edge and fade once per tile so a stationary pointer never flickers.
@@ -19,7 +19,7 @@ function makeGrid() {
     return {
       x, y,
       opacity: 1 - 0.48 * Math.max(0, Math.min(1, (0.19 - distance) / 0.15)),
-      radius: 3 + Math.random() * 3,
+      radius: COUNT * (0.1 + Math.random() * 0.1),
       duration: FADE_MS * (0.5 + Math.random() * 0.5),
       held: false,
       released: -Infinity,
