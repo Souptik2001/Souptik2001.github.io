@@ -3,6 +3,7 @@ import { Box, Flex, Heading, Image, Link as ChakraLink, SimpleGrid, Text } from 
 import Head from 'next/head';
 import Link from 'next/link';
 import Categories from '../components/Categories';
+import Portrait from '../components/Home/Portrait';
 import Layout from '../components/Layout';
 import client from '../src/apollo/Client';
 import StripTags from '../src/escaping/StripTags';
@@ -158,11 +159,7 @@ export default function Home({posts, displayWPNotice, seoData}) {
       <Box className={styles.pageShell}>
         <Flex className={styles.hero}>
           <Box className={styles.portraitWrap}>
-            <Image
-              src="/souptik-portrait.webp?v=3732d280"
-              alt="Souptik Datta"
-              className={styles.portrait}
-            />
+            <Portrait />
             <Image
               src="/drone-whoosh.png"
               alt=""

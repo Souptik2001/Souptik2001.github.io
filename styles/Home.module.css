@@ -26,6 +26,7 @@
 
 /* Fade the photo and the vignette together, leaving the drone outside the mask. */
 .portrait,
+.portraitReveal,
 .portraitWrap::before {
   border-radius: inherit;
   mask-image: radial-gradient(circle closest-side, black 94%, rgb(0 0 0 / 75%) 98%, transparent);
@@ -46,17 +47,29 @@
     radial-gradient(ellipse 8% 10% at 40.5% 29%, rgba(255, 193, 110, 0.24), transparent);
 }
 
-.portrait {
+.portrait,
+.portraitReveal {
   width: 100%;
   aspect-ratio: 1;
+  border: 1px solid transparent;
+}
+
+.portrait {
   object-fit: cover;
   filter: brightness(1.4) contrast(0.95) saturate(1.06);
-  border: 1px solid transparent;
+}
+
+.portraitReveal {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  pointer-events: none;
 }
 
 .droneGraphic {
   position: absolute;
   z-index: 3;
+  pointer-events: none;
   filter: hue-rotate(202deg) saturate(0.8) sepia(0.2) brightness(0.94);
   right: -58px;
   top: 20%;
