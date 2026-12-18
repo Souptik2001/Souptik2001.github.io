@@ -6,107 +6,90 @@ import styles from '../../styles/Home.module.css';
 const SIZE = 600;
 const FADE_MS = 950;
 
-// Group the bristles into uneven tufts and reuse this tip so it never flickers.
-function makeBrush() {
-  const brush = document.createElement('canvas');
-  brush.width = 240;
-  brush.height = 190;
-  const ctx = brush.getContext('2d');
-  for (let y = 0; y < brush.height; y += 6) {
-    const edge = Math.abs(y - 95) / 95;
-    const center = 120 + (95 - y) * 0.18;
-    const length = 72 + Math.random() * 22 - edge ** 3 * 47;
-    for (let j = 0; j < 6; j++) {
-      if (Math.random() < edge ** 5 * 0.8) continue;
-      const left = center - length + (Math.random() - 0.6) * 38;
-      const right = center + length + (Math.random() - 0.4) * 38;
-      ctx.globalAlpha = 1 - Math.random() * edge ** 2;
-      ctx.fillRect(left, y + j, right - left, 1);
-      ctx.fillRect(right + Math.random() * 14, y + j, Math.random() * 9, 1);
-    }
-  }
-  return brush;
+const CELL = 20;
+const COUNT = SIZE / CELL;
+
+// Vary the edge and fade once per tile so a stationary pointer never flickers.
+function makeGrid() {
+  return Array.from({ length: COUNT * COUNT }, (_, index) => {
+    const x = index % COUNT;
+    const y = Math.floor(index / COUNT);
+    // Keep some of the original light across the face, even on dark backgrounds.
+    const distance = Math.hypot((x + 0.5) / COUNT - 0.49, (y + 0.5) / COUNT - 0.39);
+    return {
+      x, y,
+      opacity: 1 - 0.48 * Math.max(0, Math.min(1, (0.19 - distance) / 0.15)),
+      radius: 3 + Math.random() * 3,
+      duration: FADE_MS * (0.5 + Math.random() * 0.5),
+      held: false,
+      released: -Infinity,
+    };
+  });
 }
 
-function attachBrush(image, canvas) {
+function attachPixelReveal(image, canvas) {
   const media = window.matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  // Keep facial detail when the darkest part of the background passes behind it.
-  const x = SIZE * 0.49, y = SIZE * 0.39;
-  const face = ctx.createRadialGradient(x, y, SIZE * 0.04, x, y, SIZE * 0.19);
-  face.addColorStop(0, 'rgba(0, 0, 0, 0.48)');
-  face.addColorStop(1, 'transparent');
-
-  let brush, tip, frame;
-  let trail = [];
+  let grid, tip, frame;
 
   function paint(now) {
     frame = null;
-    trail = trail.filter(mark => now - mark.time < FADE_MS);
-    if (!trail.length && !tip) return clear();
-
     ctx.clearRect(0, 0, SIZE, SIZE);
-
-    function stamp(mark, opacity) {
-      ctx.save();
-      ctx.translate(mark.x, mark.y);
-      ctx.rotate(mark.angle);
-      ctx.scale(mark.stretch, 1 / Math.sqrt(mark.stretch));
-      ctx.globalAlpha = opacity;
-      ctx.drawImage(brush, -brush.width / 2, -brush.height / 2);
-      ctx.restore();
+    let fading = false;
+    for (const tile of grid) {
+      const age = Math.max(0, now - tile.released);
+      if (!tile.held && age >= tile.duration) continue;
+      if (!tile.held) fading = true;
+      const level = tile.held ? 1 : Math.ceil(5 * (1 - age / tile.duration)) / 5;
+      ctx.globalAlpha = tile.opacity * level;
+      ctx.fillRect(tile.x * CELL, tile.y * CELL, CELL, CELL);
     }
+    if (!fading && !tip) return clear();
 
-    for (const mark of trail) {
-      stamp(mark, (1 - Math.max(0, now - mark.time) / FADE_MS) ** 2);
-    }
-    if (tip) stamp(tip, 1);
-
-    // The full-color photo covers everything except the brush path. Under it
-    // CSS blends the same image with the moving page, even while the tip rests.
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = face;
-    ctx.fillRect(0, 0, SIZE, SIZE);
+    // Cut the pixels out of the full-color photo to expose the live CSS blend.
+    ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-out';
     ctx.drawImage(image, 0, 0, SIZE, SIZE);
     ctx.globalCompositeOperation = 'source-over';
     if (!image.hasAttribute('data-brushing')) image.setAttribute('data-brushing', '');
-    if (trail.length) frame = requestAnimationFrame(paint);
+    if (fading) frame = requestAnimationFrame(paint);
   }
 
   function move(event) {
     if (!media.matches || event.pointerType !== 'mouse' || !image.naturalWidth) return;
-    if (!brush) brush = makeBrush();
     const rect = image.getBoundingClientRect();
-    const x = (event.clientX - rect.left) * SIZE / rect.width;
-    const y = (event.clientY - rect.top) * SIZE / rect.height;
-    const time = performance.now();
-    let angle = -0.4;
-    let stretch = 1;
-    if (tip) {
-      const dx = x - tip.x, dy = y - tip.y;
-      const distance = Math.hypot(dx, dy);
-      if (distance < 4) return;
-      const speed = distance / Math.max(8, time - tip.time);
-      stretch += Math.min(0.65, speed * 0.18);
-      // A brush has two ends. Take the shorter turn when changing direction.
-      const turn = Math.atan2(dy, dx) - tip.angle;
-      angle = tip.angle + Math.atan2(Math.sin(2 * turn), Math.cos(2 * turn)) * 0.22;
-      trail.push({ ...tip, time });
-      // Bridge sparse pointer events during fast sweeps.
-      for (let step = 72; step < distance; step += 72) {
-        trail.push({ x: tip.x + dx * step / distance, y: tip.y + dy * step / distance, angle, stretch, time });
+    const x = Math.floor((event.clientX - rect.left) * COUNT / rect.width);
+    const y = Math.floor((event.clientY - rect.top) * COUNT / rect.height);
+    if (tip && x === tip.x && y === tip.y) return;
+    if (!grid) grid = makeGrid();
+
+    // Include every tile crossed between pointer events, even on fast sweeps.
+    const dx = tip ? tip.x - x : 0;
+    const dy = tip ? tip.y - y : 0;
+    const lengthSquared = dx * dx + dy * dy;
+    const now = performance.now();
+    for (const tile of grid) {
+      const px = tile.x - x, py = tile.y - y;
+      const t = lengthSquared ? Math.max(0, Math.min(1, (px * dx + py * dy) / lengthSquared)) : 0;
+      tile.held = px * px + py * py <= tile.radius ** 2;
+      if (!tile.held && (px - dx * t) ** 2 + (py - dy * t) ** 2 <= tile.radius ** 2) {
+        tile.released = now;
       }
     }
-    tip = { x, y, angle, stretch, time };
+    tip = { x, y };
     if (!frame) frame = requestAnimationFrame(paint);
   }
 
   function leave() {
     if (!tip) return;
-    trail.push({ ...tip, time: performance.now() });
+    const now = performance.now();
+    for (const tile of grid) {
+      if (!tile.held) continue;
+      tile.held = false;
+      tile.released = now;
+    }
     tip = null;
     if (!frame) frame = requestAnimationFrame(paint);
   }
@@ -114,7 +97,7 @@ function attachBrush(image, canvas) {
   function clear() {
     cancelAnimationFrame(frame);
     frame = tip = null;
-    trail = [];
+    grid = null;
     image.removeAttribute('data-brushing');
     ctx.clearRect(0, 0, SIZE, SIZE);
   }
@@ -139,7 +122,7 @@ function attachBrush(image, canvas) {
 export default function Portrait() {
   const image = useRef(null);
   const canvas = useRef(null);
-  useEffect(() => attachBrush(image.current, canvas.current), []);
+  useEffect(() => attachPixelReveal(image.current, canvas.current), []);
 
   return (
     <>
