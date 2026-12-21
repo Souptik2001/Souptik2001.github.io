@@ -2,7 +2,7 @@ export const FLUID_MEDIA = '(any-hover: hover) and (any-pointer: fine) and (pref
 const FADE_MS = 1500;
 
 // A small 2D fluid grid. Velocities are measured in cells per second.
-export function makeFluid(width, height) {
+export function makeFluid(width, height, { turbulence = 1, wakeLifetime = 1 } = {}) {
   const field = () => new Float32Array(width * height);
   let u = field(), v = field(), dye = field();
   let nextU = field(), nextV = field(), nextDye = field();
@@ -48,7 +48,7 @@ export function makeFluid(width, height) {
         const k = j * width + i;
         const gx = Math.abs(curl[k + 1]) - Math.abs(curl[k - 1]);
         const gy = Math.abs(curl[k + width]) - Math.abs(curl[k - width]);
-        const spin = 20 * dt * curl[k] / (Math.sqrt(gx * gx + gy * gy) + 0.001);
+        const spin = 20 * turbulence * dt * curl[k] / (Math.sqrt(gx * gx + gy * gy) + 0.001);
         u[k] += gy * spin;
         v[k] -= gx * spin;
       }
@@ -75,7 +75,7 @@ export function makeFluid(width, height) {
     }
 
     // Trace each cell back through the flow to carry both velocity and dye.
-    const drag = Math.exp(-1.6 * dt), fade = Math.exp(-0.95 * dt);
+    const drag = Math.exp(-1.6 * dt), fade = Math.exp(-0.95 * dt / wakeLifetime);
     for (let j = 1; j < height - 1; j++) {
       for (let i = 1; i < width - 1; i++) {
         const k = j * width + i;

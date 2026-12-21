@@ -24,16 +24,18 @@ function attachBackground(canvas) {
     canvas.width = cols;
     canvas.height = rows;
     const light = ctx.createImageData(cols, rows);
-    const fluid = makeFluid(cols, rows);
+    const fluid = makeFluid(cols, rows, { turbulence: 1.5, wakeLifetime: 1.4 });
     const sources = Array.from({ length: 4 }, (_, i) => ({ phase: (i + 0.5) * Math.PI / 2 }));
-    const radius = Math.min(1.65, Math.max(1, Math.min(cols, rows) / 54));
+    const radius = 0.75 * Math.min(1.65, Math.max(1, Math.min(cols, rows) / 54));
 
     function advance(dt) {
       // Independent, crossing paths feed the same velocity and dye as the mouse.
       for (const [i, source] of sources.entries()) {
         const p = source.phase;
-        const x = cols * (0.5 + 0.35 * Math.sin(time * (0.069 + i * 0.008) + p) + 0.09 * Math.sin(time * 0.127 + 2 * p));
-        const y = rows * (0.5 + 0.35 * Math.cos(time * (0.139 - i * 0.011) + p) + 0.09 * Math.sin(time * 0.171 + 3 * p));
+        // Let each source ease ahead and fall back without changing its path.
+        const t = time + 0.5 * Math.sin(time * 0.24 + p);
+        const x = cols * (0.5 + 0.35 * Math.sin(t * (0.069 + i * 0.008) + p) + 0.09 * Math.sin(t * 0.127 + 2 * p));
+        const y = rows * (0.5 + 0.35 * Math.cos(t * (0.139 - i * 0.011) + p) + 0.09 * Math.sin(t * 0.171 + 3 * p));
         const amount = 0.46 + 0.07 * Math.sin(time * 0.31 + p);
         fluid.stir(x, y, x - (source.x ?? x), y - (source.y ?? y), amount, radius);
         source.x = x;
@@ -50,7 +52,7 @@ function attachBackground(canvas) {
         const gradient = Math.abs(dye[i + 1] - dye[i - 1]) + Math.abs(dye[i + cols] - dye[i - cols]);
         // A steep drop at the boundary must not create a bright outline.
         const slope = Math.min(gradient, amount * 0.38);
-        const sun = Math.min(1, amount * 0.7 + slope * 1.8);
+        const sun = Math.min(1, amount * 0.7 + slope * 3.6);
         const offset = i * 4;
         pixels[offset] = 218 + 37 * sun;
         pixels[offset + 1] = 84 + 102 * sun;
@@ -77,7 +79,7 @@ function attachBackground(canvas) {
     if (elapsed < (now - lastMove < 1500 ? 15 : 32)) return;
     lastFrame = now;
     const dt = Math.min(elapsed / 1000, 0.05);
-    time += dt;
+    time += dt * 1.3;
     scene.advance(dt * 0.64);
   }
 
