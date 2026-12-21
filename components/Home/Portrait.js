@@ -6,98 +6,118 @@ import styles from '../../styles/Home.module.css';
 const SIZE = 600;
 const FADE_MS = 950;
 
-const CELL = 10;
-const COUNT = SIZE / CELL;
+// Simulate in display pixels, then smooth the fine grains on the retina canvas.
+const FIELD = SIZE / 2;
+const MAX_GRAINS = 30000;
 
-// Vary the edge and fade once per tile so a stationary pointer never flickers.
-function makeGrid() {
-  return Array.from({ length: COUNT * COUNT }, (_, index) => {
-    const x = index % COUNT;
-    const y = Math.floor(index / COUNT);
-    // Keep some of the original light across the face, even on dark backgrounds.
-    const distance = Math.hypot((x + 0.5) / COUNT - 0.49, (y + 0.5) / COUNT - 0.39);
-    return {
-      x, y,
-      opacity: 1 - 0.48 * Math.max(0, Math.min(1, (0.19 - distance) / 0.15)),
-      radius: COUNT * (0.1 + Math.random() * 0.1),
-      duration: FADE_MS * (0.5 + Math.random() * 0.5),
-      held: false,
-      released: -Infinity,
-    };
-  });
-}
-
-function attachPixelReveal(image, canvas) {
+function attachGrainReveal(image, canvas) {
   const media = window.matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  let grid, tip, frame;
+  const mask = document.createElement('canvas');
+  mask.width = mask.height = FIELD;
+  const ink = mask.getContext('2d');
+  if (!ink) return;
+  const density = ink.createImageData(FIELD, FIELD);
+  const grains = [];
+  let next = 0, tip, frame, lastFrame;
+
+  // Preserve the sunlight and facial detail in the underlying portrait.
+  const x = SIZE * 0.49, y = SIZE * 0.39;
+  const face = ctx.createRadialGradient(x, y, SIZE * 0.04, x, y, SIZE * 0.19);
+  face.addColorStop(0, 'rgba(0, 0, 0, 0.48)');
+  face.addColorStop(1, 'transparent');
 
   function paint(now) {
     frame = null;
-    ctx.clearRect(0, 0, SIZE, SIZE);
-    let fading = false;
-    for (const tile of grid) {
-      const age = Math.max(0, now - tile.released);
-      if (!tile.held && age >= tile.duration) continue;
-      if (!tile.held) fading = true;
-      const level = tile.held ? 1 : Math.ceil(5 * (1 - age / tile.duration)) / 5;
-      ctx.globalAlpha = tile.opacity * level;
-      ctx.fillRect(tile.x * CELL, tile.y * CELL, CELL, CELL);
-    }
-    if (!fading && !tip) return clear();
+    const dt = Math.min(0.04, Math.max(0, now - lastFrame) / 1000);
+    lastFrame = now;
+    const phase = now * 0.0015;
+    const drag = Math.exp(-5 * dt);
+    const alpha = density.data;
+    alpha.fill(0);
+    let alive = false;
 
-    // Cut the pixels out of the full-color photo to expose the live CSS blend.
-    ctx.globalAlpha = 1;
+    for (const grain of grains) {
+      const age = Math.max(0, now - grain.born) / FADE_MS;
+      if (age >= 1) continue;
+      alive = true;
+
+      // Two scales of crosswise currents curl the wake as pointer momentum fades.
+      const { x, y } = grain;
+      grain.x += dt * (grain.vx + 46 * Math.sin(y / 14 + phase) + 22 * Math.cos(y / 5 - phase));
+      grain.y += dt * (grain.vy + 46 * Math.cos(x / 16 - phase) - 22 * Math.sin(x / 6 + phase) - 9);
+      grain.vx *= drag;
+      grain.vy *= drag;
+
+      if (grain.x < 0 || grain.y < 0 || grain.x >= FIELD - 1 || grain.y >= FIELD - 1) continue;
+      // Share each grain between its four neighbours for smooth subpixel motion.
+      const col = Math.floor(grain.x), row = Math.floor(grain.y);
+      const u = grain.x - col, v = grain.y - row;
+      const i = 4 * (row * FIELD + col) + 3;
+      const weight = 320 * (1 - age * age * (3 - 2 * age));
+      alpha[i] += weight * (1 - u) * (1 - v);
+      alpha[i + 4] += weight * u * (1 - v);
+      alpha[i + FIELD * 4] += weight * (1 - u) * v;
+      alpha[i + FIELD * 4 + 4] += weight * u * v;
+    }
+    if (!alive) return clear();
+
+    ink.putImageData(density, 0, 0);
+    ctx.clearRect(0, 0, SIZE, SIZE);
+    ctx.drawImage(mask, 0, 0, SIZE, SIZE);
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = face;
+    ctx.fillRect(0, 0, SIZE, SIZE);
+    // The gaps in the full-color photo reveal the live amber CSS blend.
     ctx.globalCompositeOperation = 'source-out';
     ctx.drawImage(image, 0, 0, SIZE, SIZE);
     ctx.globalCompositeOperation = 'source-over';
     if (!image.hasAttribute('data-brushing')) image.setAttribute('data-brushing', '');
-    if (fading) frame = requestAnimationFrame(paint);
+    frame = requestAnimationFrame(paint);
   }
 
   function move(event) {
     if (!media.matches || event.pointerType !== 'mouse' || !image.naturalWidth) return;
     const rect = image.getBoundingClientRect();
-    const x = Math.floor((event.clientX - rect.left) * COUNT / rect.width);
-    const y = Math.floor((event.clientY - rect.top) * COUNT / rect.height);
-    if (tip && x === tip.x && y === tip.y) return;
-    if (!grid) grid = makeGrid();
-
-    // Include every tile crossed between pointer events, even on fast sweeps.
-    const dx = tip ? tip.x - x : 0;
-    const dy = tip ? tip.y - y : 0;
-    const lengthSquared = dx * dx + dy * dy;
+    const x = (event.clientX - rect.left) * FIELD / rect.width;
+    const y = (event.clientY - rect.top) * FIELD / rect.height;
     const now = performance.now();
-    for (const tile of grid) {
-      const px = tile.x - x, py = tile.y - y;
-      const t = lengthSquared ? Math.max(0, Math.min(1, (px * dx + py * dy) / lengthSquared)) : 0;
-      tile.held = px * px + py * py <= tile.radius ** 2;
-      if (!tile.held && (px - dx * t) ** 2 + (py - dy * t) ** 2 <= tile.radius ** 2) {
-        tile.released = now;
-      }
+    const dx = tip ? x - tip.x : 0, dy = tip ? y - tip.y : 0;
+    const distance = Math.hypot(dx, dy);
+    if (tip && distance < 0.5) return;
+    const momentum = tip ? Math.min(120 / distance, 180 / Math.max(8, now - tip.time)) : 0;
+
+    // Emit along the whole stroke, reusing the oldest grains during long sweeps.
+    const count = tip ? Math.ceil(distance * 80) : 4800;
+    for (let i = 0; i < count; i++) {
+      const grain = grains[next] || (grains[next] = {});
+      next = (next + 1) % MAX_GRAINS;
+      const t = Math.random();
+      const angle = Math.random() * 2 * Math.PI;
+      const radius = 16 * Math.sqrt(-2 * Math.log(1 - Math.random()));
+      grain.x = x - dx * t + Math.cos(angle) * radius;
+      grain.y = y - dy * t + Math.sin(angle) * radius;
+      grain.vx = dx * momentum;
+      grain.vy = dy * momentum;
+      grain.born = now;
     }
-    tip = { x, y };
-    if (!frame) frame = requestAnimationFrame(paint);
+    tip = { x, y, time: now };
+    if (!frame) {
+      lastFrame = now;
+      frame = requestAnimationFrame(paint);
+    }
   }
 
   function leave() {
-    if (!tip) return;
-    const now = performance.now();
-    for (const tile of grid) {
-      if (!tile.held) continue;
-      tile.held = false;
-      tile.released = now;
-    }
     tip = null;
-    if (!frame) frame = requestAnimationFrame(paint);
   }
 
   function clear() {
     cancelAnimationFrame(frame);
     frame = tip = null;
-    grid = null;
+    grains.length = next = 0;
     image.removeAttribute('data-brushing');
     ctx.clearRect(0, 0, SIZE, SIZE);
   }
@@ -122,7 +142,7 @@ function attachPixelReveal(image, canvas) {
 export default function Portrait() {
   const image = useRef(null);
   const canvas = useRef(null);
-  useEffect(() => attachPixelReveal(image.current, canvas.current), []);
+  useEffect(() => attachGrainReveal(image.current, canvas.current), []);
 
   return (
     <>
