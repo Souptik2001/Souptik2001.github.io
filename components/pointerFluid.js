@@ -2,28 +2,30 @@ export const FLUID_MEDIA = '(any-hover: hover) and (any-pointer: fine) and (pref
 const FADE_MS = 1500;
 
 // A small 2D fluid grid. Velocities are measured in cells per second.
-function makeFluid(width, height) {
+export function makeFluid(width, height) {
   const field = () => new Float32Array(width * height);
   let u = field(), v = field(), dye = field();
   let nextU = field(), nextV = field(), nextDye = field();
   const curl = field(), pressure = field(), divergence = field();
 
-  function stir(x, y, dx, dy) {
+  function stir(x, y, dx, dy, amount = 1, radius = 1) {
     const distance = Math.hypot(dx, dy);
     // Spread the impulse along the stroke, even across sparse mouse events.
     const steps = Math.max(1, Math.ceil(distance / 3));
     const force = Math.min(17, 320 / Math.max(1, distance)) / steps;
+    const reach = Math.ceil(26 * radius);
+    const spread = 84 * radius * radius;
     for (let step = 0; step < steps; step++) {
       const cx = x - dx * step / steps, cy = y - dy * step / steps;
       // Vary the sideways push so even a straight stroke sheds small vortices.
       const turn = 0.72 * Math.sin(cx * 0.17 + cy * 0.09) + 0.54 * Math.cos(cy * 0.26 - cx * 0.1);
-      for (let j = Math.max(1, Math.floor(cy - 26)); j < Math.min(height - 1, cy + 26); j++) {
-        for (let i = Math.max(1, Math.floor(cx - 26)); i < Math.min(width - 1, cx + 26); i++) {
+      for (let j = Math.max(1, Math.floor(cy - reach)); j < Math.min(height - 1, cy + reach); j++) {
+        for (let i = Math.max(1, Math.floor(cx - reach)); i < Math.min(width - 1, cx + reach); i++) {
           const k = j * width + i;
-          const weight = Math.exp(-((i - cx) ** 2 + (j - cy) ** 2) / 84);
+          const weight = Math.exp(-((i - cx) ** 2 + (j - cy) ** 2) / spread);
           u[k] += (dx - dy * turn) * force * weight;
           v[k] += (dy + dx * turn) * force * weight;
-          dye[k] = Math.max(dye[k], weight * weight);
+          dye[k] = Math.max(dye[k], amount * weight * weight);
         }
       }
     }
@@ -95,7 +97,7 @@ function makeFluid(width, height) {
   return { stir, advance };
 }
 
-// Both surfaces use the same motion and fade, but paint the dye differently.
+// The portrait runs only during a stroke and its fade.
 export function createFluidTrail(width, height, draw, erase) {
   let fluid, tip, frame, lastFrame, lastMove;
 
