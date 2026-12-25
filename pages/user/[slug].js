@@ -8,7 +8,7 @@ import Layout from "../../components/Layout";
 import Blogcard from '../../components/User/Blogcard';
 import client from "../../src/apollo/Client";
 import StripTags from '../../src/escaping/StripTags';
-import { AUTHOR_NAME, AUTHOR_SLUG, DEFAULT_DESCRIPTION, getProfileSchema } from '../../src/seo';
+import { AUTHOR_NAME, AUTHOR_SLUG, getProfileSchema } from '../../src/seo';
 import styles from '../../styles/Blog.module.css';
 import userStyles from '../../styles/User.module.css';
 
@@ -68,8 +68,8 @@ export default function User({user, displayWPNotice, slug}) {
 	}
 
 	const isSiteAuthor = slug === AUTHOR_SLUG;
-	const pageTitle = isSiteAuthor ? `About ${AUTHOR_NAME}` : `${authorName} | Souptik's Blog`;
-	const pageDescription = isSiteAuthor ? DEFAULT_DESCRIPTION : `Posts by ${authorName} on Souptik's Blog.`;
+	const pageTitle = isSiteAuthor ? `Posts by ${AUTHOR_NAME}` : `${authorName} | Souptik's Blog`;
+	const pageDescription = `Posts by ${authorName} on Souptik's Blog.`;
 
 	return(
 		<Layout

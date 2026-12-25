@@ -13,6 +13,8 @@ import styles from '../styles/Blog.module.css';
 
 export default function Blog({frontend, displayWPNotice, slug}) {
 
+	const pageTitle = he.decode(frontend?.data?.page?.title ?? '');
+
 	return(
 		<Layout
 		data={frontend?.data?.page}
@@ -20,7 +22,7 @@ export default function Blog({frontend, displayWPNotice, slug}) {
 		displayWPNotice={displayWPNotice}
 		>
 			<Head>
-		  		<title>{`${he.decode(frontend?.data?.page?.title ?? '')} | ${AUTHOR_NAME}`}</title>
+		  		<title>{pageTitle.includes(AUTHOR_NAME) ? pageTitle : `${pageTitle} | ${AUTHOR_NAME}`}</title>
 			</Head>
 			<Box px="10%" className="container">
 				<Heading as="h1" fontWeight="600" className={styles.b_head}>

@@ -31,7 +31,7 @@ const personSchema = {
 	url: SITE_URL,
 	image: DEFAULT_IMAGE.url,
 	description: DEFAULT_DESCRIPTION,
-	jobTitle: 'Software Engineer',
+	jobTitle: 'Product Engineer',
 	worksFor: {
 		'@type': 'Organization',
 		name: 'TeamUpdraft',

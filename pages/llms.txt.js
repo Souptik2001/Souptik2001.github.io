@@ -1,6 +1,6 @@
 import he from 'he';
 import StripTags from '../src/escaping/StripTags';
-import { AUTHOR_NAME, AUTHOR_SLUG, DEFAULT_DESCRIPTION, SITE_URL } from '../src/seo';
+import { AUTHOR_NAME, DEFAULT_DESCRIPTION, SITE_URL } from '../src/seo';
 import { fetchAllPosts } from '../src/seo/posts';
 
 const oneLine = (text) => StripTags(text ?? '').replace(/\s+/g, ' ').trim();
@@ -16,7 +16,7 @@ export async function getServerSideProps({ res }) {
 		'## Pages',
 		'',
 		`- [Home](${SITE_URL}): Introduction, recent posts, and career journey`,
-		`- [About the author](${SITE_URL}/user/${AUTHOR_SLUG}): Author profile`,
+		`- [About](${SITE_URL}/about): Who ${AUTHOR_NAME} is, career, and interests`,
 		`- [Engineering Notes](${SITE_URL}/engineering-notes): Software engineering`,
 		`- [Tiny Machines](${SITE_URL}/tiny-machines): Hardware and self-hosting`,
 		`- [FPV Logbook](${SITE_URL}/fpv-logbook): FPV drones`,

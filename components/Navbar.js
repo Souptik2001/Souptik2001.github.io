@@ -101,6 +101,7 @@ const MenuLinks = ({ isOpen, ...props }) => {
         <MenuItem to="/tiny-machines" color={(currentRoute === 'tiny-machines') ? "var(--site-accent)" : "var(--site-text)"}>Tiny Machines</MenuItem>
         <MenuItem to="/fpv-logbook" color={(currentRoute === 'fpv-logbook') ? "var(--site-accent)" : "var(--site-text)"}>FPV Logbook</MenuItem>
         <MenuItem to="/frames-and-stories" color={(currentRoute === 'frames-and-stories') ? "var(--site-accent)" : "var(--site-text)"}>Frames & Stories</MenuItem>
+        <MenuItem to="/about" color={(currentRoute === 'about') ? "var(--site-accent)" : "var(--site-text)"}>About</MenuItem>
       </Stack>
     </Box>
   );
