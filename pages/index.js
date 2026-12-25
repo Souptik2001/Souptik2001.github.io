@@ -10,6 +10,7 @@ import client from '../src/apollo/Client';
 import StripTags from '../src/escaping/StripTags';
 import { prepareExcerpt } from '../src/helper-functions';
 import { DEFAULT_DESCRIPTION, HOME_TITLE, getHomeSchema } from '../src/seo';
+import { REVALIDATE_SECONDS } from '../src/isr';
 import styles from '../styles/Home.module.css';
 
 const heroLinks = [
@@ -497,13 +498,12 @@ export async function getStaticProps() {
         posts,
         seoData: seoData?.data?.seo,
         displayWPNotice: process.env.DISPLAY_WP_SITE_NOTICE ?? null,
-      }
+      },
+      revalidate: REVALIDATE_SECONDS,
     };
   } catch(error) {
-		return {
-			props:{},
-			notFound: true
-		};
+		// Rethrown so that Next.js keeps serving the last good page, instead of replacing it with a 404.
+		throw error;
 	}
 
 }

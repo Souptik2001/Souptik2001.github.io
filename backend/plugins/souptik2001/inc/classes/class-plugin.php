@@ -282,6 +282,26 @@ class Plugin {
 	}
 
 	/**
+	 * Asks the frontend to refresh one of its pages.
+	 *
+	 * @param string $endpoint Frontend path, e.g. `/blog/post-slug`.
+	 */
+	private function revalidate_frontend( $endpoint ) {
+
+		$revalidate_link = get_option( 'revalidate_link', '' );
+
+		if ( empty( $revalidate_link ) ) {
+			return;
+		}
+
+		// The link ends with `secret=` and the secret is stored separately. See the settings page.
+		wp_remote_get(
+			$revalidate_link . rawurlencode( get_option( 'revalidate_secret', '' ) ) . '&endpoint=' . $endpoint
+		);
+
+	}
+
+	/**
 	 * Triggers build hook for single user page.
 	 *
 	 * @param int     $user_id User ID.
@@ -292,11 +312,7 @@ class Plugin {
 
 		$user_slug = get_user_by( 'ID', $user_id )->user_nicename;
 
-		$revalidate_link = get_option( 'revalidate_link', '' );
-
-		wp_remote_get(
-			$revalidate_link . '&endpoint=/user/' . $user_slug
-		);
+		$this->revalidate_frontend( '/user/' . $user_slug );
 
 	}
 
@@ -350,19 +366,13 @@ class Plugin {
 
 		$post_type = '/' . $post->post_type;
 
-		$revalidate_link = get_option( 'revalidate_link', '' );
-
 		if ( 'page' === $post->post_type ) {
 			$post_type = '';
 		} elseif ( 'post' === $post->post_type ) {
 			// Send revalidate request to home page.
-			wp_remote_get(
-				$revalidate_link . '&endpoint=/'
-			);
+			$this->revalidate_frontend( '/' );
 			// Send revalidate request to post author page.
-			wp_remote_get(
-				$revalidate_link . '&endpoint=/user/' . get_the_author_meta( 'user_nicename', $post->post_author )
-			);
+			$this->revalidate_frontend( '/user/' . get_the_author_meta( 'user_nicename', $post->post_author ) );
 			$post_type = '/blog';
 		}
 
@@ -376,9 +386,7 @@ class Plugin {
 
 		}
 
-		wp_remote_get(
-			$revalidate_link . '&endpoint=' . $post_type . '/' . $post_name
-		);
+		$this->revalidate_frontend( $post_type . '/' . $post_name );
 
 	}
 
@@ -396,27 +404,24 @@ class Plugin {
 			return;
 		}
 
-		$post_type = '/' . $post->post_type;
+		if ( ! in_array( $post->post_type, [ 'post', 'page' ], true ) || ! in_array( 'publish', [ $new_status, $old_status ], true ) ) {
+			// Revisions, menus, drafts etc. are not visible on the frontend.
+			return;
+		}
 
-		$revalidate_link = get_option( 'revalidate_link', '' );
+		$post_type = '/' . $post->post_type;
 
 		if ( 'page' === $post->post_type ) {
 			$post_type = '';
 		} elseif ( 'post' === $post->post_type ) {
 			// Send revalidate request to home page.
-			wp_remote_get(
-				$revalidate_link . '&endpoint=/'
-			);
+			$this->revalidate_frontend( '/' );
 			// Send revalidate request to post author page.
-			wp_remote_get(
-				$revalidate_link . '&endpoint=/user/' . get_the_author_meta( 'user_nicename', $post->post_author )
-			);
+			$this->revalidate_frontend( '/user/' . get_the_author_meta( 'user_nicename', $post->post_author ) );
 			$post_type = '/blog';
 		}
 
-		wp_remote_get(
-			$revalidate_link . '&endpoint=' . $post_type . '/' . $post->post_name
-		);
+		$this->revalidate_frontend( $post_type . '/' . $post->post_name );
 
 	}
 

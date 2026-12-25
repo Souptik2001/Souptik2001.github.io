@@ -15,6 +15,8 @@ export default async function handler(req, res) {
 
 			await res.revalidate(req.query.endpoint);
 
+			await revalidateLists(res, req.query.endpoint);
+
 			return res.json({ revalidated: true });
 
 		} catch (err) {
@@ -53,9 +55,49 @@ export default async function handler(req, res) {
 
 }
 
+// Refreshes the lists a post appears in. A failure here must not fail the refresh of the post itself.
+async function revalidateLists(res, endpoint) {
+
+	const slug = endpoint.match(/^\/blog\/([^/]+)$/)?.[1];
+
+	if (!slug) {
+		return;
+	}
+
+	const paths = ['/blogs'];
+
+	try {
+
+		const { data } = await client.query({
+			query: gql`
+				query fetchPostCategories($slug: ID!) {
+					post(id: $slug, idType: SLUG) {
+						categories(first: 100) {
+							nodes {
+								slug
+							}
+						}
+					}
+				}
+			`,
+			variables: { slug },
+			fetchPolicy: 'no-cache',
+		});
+
+		data?.post?.categories?.nodes?.forEach((category) => paths.push(`/category/${category.slug}`));
+
+	} catch (err) {
+		console.error('Could not fetch the categories to revalidate', err);
+	}
+
+	await Promise.allSettled(paths.map((path) => res.revalidate(path)));
+
+}
+
 async function revalidate_app(req, res) {
 
 	await res.revalidate(`/`);
+	await res.revalidate(`/blogs`);
 
 	let blogs = await client.query({
 		query: gql`

@@ -9,6 +9,7 @@ import Blogcard from '../../components/User/Blogcard';
 import client from "../../src/apollo/Client";
 import StripTags from '../../src/escaping/StripTags';
 import { AUTHOR_NAME, AUTHOR_SLUG, getProfileSchema } from '../../src/seo';
+import { REVALIDATE_SECONDS, notFoundResult } from '../../src/isr';
 import styles from '../../styles/Blog.module.css';
 import userStyles from '../../styles/User.module.css';
 
@@ -206,10 +207,7 @@ export async function getStaticProps({params}){
 
 		if(user?.data?.user === undefined || user?.data?.user === null) {
 
-			return {
-				props:{},
-				notFound: true
-			};
+			return notFoundResult;
 
 		}
 
@@ -218,13 +216,12 @@ export async function getStaticProps({params}){
 				slug,
 				user: user?.data?.user,
 				displayWPNotice: process.env.DISPLAY_WP_SITE_NOTICE ?? null,
-			}
+			},
+			revalidate: REVALIDATE_SECONDS,
 		}
 	} catch(error) {
-		return {
-			props:{},
-			notFound: true
-		};
+		// Rethrown so that Next.js keeps serving the last good page, instead of replacing it with a 404.
+		throw error;
 	}
 
 }

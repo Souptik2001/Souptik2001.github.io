@@ -8,6 +8,7 @@ import Search from '../components/Home/Search';
 import Layout from '../components/Layout';
 import client from '../src/apollo/Client';
 import { AUTHOR_NAME } from '../src/seo';
+import { REVALIDATE_SECONDS } from '../src/isr';
 import styles from '../styles/Blogs.module.css';
 
 const PAGE_TITLE = `Blogs | ${AUTHOR_NAME}`;
@@ -178,13 +179,12 @@ export async function getStaticProps() {
         posts,
         seoData: seoData?.data?.seo,
         displayWPNotice: process.env.DISPLAY_WP_SITE_NOTICE ?? null,
-      }
+      },
+      revalidate: REVALIDATE_SECONDS,
     };
   } catch(error) {
-		return {
-			props:{},
-			notFound: true
-		};
+		// Rethrown so that Next.js keeps serving the last good page, instead of replacing it with a 404.
+		throw error;
 	}
 
 }

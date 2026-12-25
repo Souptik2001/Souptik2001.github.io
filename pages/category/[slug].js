@@ -9,6 +9,7 @@ import StripTags from '../../src/escaping/StripTags';
 import Search from '../../components/Home/Search';
 import BlogList from '../../components/BlogList';
 import { AUTHOR_NAME } from '../../src/seo';
+import { REVALIDATE_SECONDS, notFoundResult } from '../../src/isr';
 import styles from '../../styles/Blogs.module.css';
 
 export default function Category({posts, displayWPNotice, seoData, slug, name}) {
@@ -135,6 +136,10 @@ export async function getStaticProps({params}){
 			`
 		});
 
+		if (!category?.data?.category) {
+			return notFoundResult;
+		}
+
 		const posts = await client.query({
 		  query: gql`
 			query fetchPosts {
@@ -198,13 +203,12 @@ export async function getStaticProps({params}){
 			name: category?.data?.category?.name,
 			seoData: seoData?.data?.seo,
 			displayWPNotice: process.env.DISPLAY_WP_SITE_NOTICE ?? null,
-		  }
+		  },
+		  revalidate: REVALIDATE_SECONDS,
 		};
 	  } catch(error) {
-			return {
-				props:{},
-				notFound: true
-			};
+		// Rethrown so that Next.js keeps serving the last good page, instead of replacing it with a 404.
+		throw error;
 	}
 
 }

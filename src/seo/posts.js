@@ -26,7 +26,7 @@ export const fetchAllPosts = async () => {
 	let after = null;
 
 	do {
-		// The shared client caches in memory, which would serve stale lists from a warm server.
+		// Always read the current list, never the client's in-memory copy.
 		const { data } = await client.query({ query: POSTS_QUERY, variables: { after }, fetchPolicy: 'no-cache' });
 
 		posts.push(...data.posts.nodes);
