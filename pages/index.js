@@ -56,8 +56,8 @@ const journeyLanes = [
         endDate: 'present',
         status: 'active',
         description: [
-          'Leading the universal UI library development.',
-          'Building a next-gen managed WordPress hosting platform.',
+          'Product Engineer, AI Labs: building an internal router that sends each AI request to the model best suited to it, aiming for frontier-model quality at a much lower cost.',
+          'Before that: led development of the universal UI library and helped build a next-gen managed WordPress hosting platform.',
         ],
       },
       {
