@@ -58,6 +58,7 @@ const journeyLanes = [
         description: [
           'Product Engineer, AI Labs: building an internal router that sends each AI request to the model best suited to it, aiming for frontier-model quality at a much lower cost.',
           'Before that: led development of the universal UI library and helped build a next-gen managed WordPress hosting platform.',
+          'Spoke at WordCamp Bengaluru 2026: "Our secret sauce for keeping 24/7 AI agents affordable".',
         ],
       },
       {
