@@ -2,7 +2,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_ORIGIN || 'https://souptik.dev'
 export const SITE_NAME = "Souptik's Blog";
 export const AUTHOR_NAME = 'Souptik Datta';
 export const AUTHOR_SLUG = 'souptik';
-export const TWITTER_HANDLE = '@datta_souptik';
+export const TWITTER_HANDLE = '@souptik_2001';
 export const HOME_TITLE = "Souptik Datta | Souptik's Little Corner on the Internet";
 export const DEFAULT_DESCRIPTION = 'Souptik Datta is a software engineer writing about WordPress, web engineering, DevOps, self-hosted hardware, FPV drones, and filmmaking.';
 
@@ -42,7 +42,7 @@ const personSchema = {
 		'https://www.linkedin.com/in/souptik-datta/',
 		'https://www.youtube.com/@souptik2001',
 		'https://www.instagram.com/souptik_2001/',
-		'https://twitter.com/datta_souptik',
+		'https://x.com/souptik_2001',
 	],
 };
 
