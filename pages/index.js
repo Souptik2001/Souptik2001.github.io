@@ -5,9 +5,11 @@ import Link from 'next/link';
 import Categories from '../components/Categories';
 import Portrait from '../components/Home/Portrait';
 import Layout from '../components/Layout';
+import JsonLd from '../components/Seo/JsonLd';
 import client from '../src/apollo/Client';
 import StripTags from '../src/escaping/StripTags';
 import { prepareExcerpt } from '../src/helper-functions';
+import { DEFAULT_DESCRIPTION, HOME_TITLE, getHomeSchema } from '../src/seo';
 import styles from '../styles/Home.module.css';
 
 const heroLinks = [
@@ -139,11 +141,11 @@ export default function Home({posts, displayWPNotice, seoData}) {
 
   return (
     <Layout
-      customPageTitle={seoData?.openGraph?.frontPage?.title}
-      customPageDescription={seoData?.openGraph?.frontPage?.description}
+      customPageTitle={HOME_TITLE}
+      customPageDescription={DEFAULT_DESCRIPTION}
       customSeoMeta={{
-        title: seoData?.openGraph?.frontPage?.title,
-        description: seoData?.openGraph?.frontPage?.description,
+        title: HOME_TITLE,
+        description: DEFAULT_DESCRIPTION,
         siteName: "Souptik's Blog",
         imageURL: seoData?.openGraph?.frontPage?.image?.link
       }}
@@ -153,8 +155,9 @@ export default function Home({posts, displayWPNotice, seoData}) {
       displayWPNotice="no"
     >
       <Head>
-        <title>{"Souptik's Little Corner on the Internet"}</title>
+        <title>{HOME_TITLE}</title>
       </Head>
+      <JsonLd data={getHomeSchema()} />
 
       <Box className={styles.pageShell}>
         <Flex className={styles.hero}>

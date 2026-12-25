@@ -16,6 +16,7 @@ const Layout = ({
     customSeoMeta,
 	displayWPNotice = 'no',
     customPublishedTime,
+	noindex = false,
 }) => {
 
 	return (
@@ -27,6 +28,8 @@ const Layout = ({
 				customPageTitle={customPageTitle}
 				customPageDescription={customPageDescription}
 				customSeoMeta={customSeoMeta}
+				customPublishedTime={customPublishedTime}
+				noindex={noindex}
             />
 			<Sticky
 				zIndex="20"

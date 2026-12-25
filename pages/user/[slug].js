@@ -3,10 +3,12 @@ import { Box, Button, Flex, Heading, Image } from '@chakra-ui/react';
 import { isEmpty } from 'lodash';
 import Head from "next/head";
 import { useState } from 'react';
+import JsonLd from '../../components/Seo/JsonLd';
 import Layout from "../../components/Layout";
 import Blogcard from '../../components/User/Blogcard';
 import client from "../../src/apollo/Client";
 import StripTags from '../../src/escaping/StripTags';
+import { AUTHOR_NAME, AUTHOR_SLUG, DEFAULT_DESCRIPTION, getProfileSchema } from '../../src/seo';
 import styles from '../../styles/Blog.module.css';
 import userStyles from '../../styles/User.module.css';
 
@@ -65,23 +67,29 @@ export default function User({user, displayWPNotice, slug}) {
 		user.link = user?.url + user?.uri;
 	}
 
+	const isSiteAuthor = slug === AUTHOR_SLUG;
+	const pageTitle = isSiteAuthor ? `About ${AUTHOR_NAME}` : `${authorName} | Souptik's Blog`;
+	const pageDescription = isSiteAuthor ? DEFAULT_DESCRIPTION : `Posts by ${authorName} on Souptik's Blog.`;
+
 	return(
 		<Layout
 		data={user}
-		customPageTitle={`${authorName} | Souptik's Blog`}
-		customPageDescription={`Know about our user - "${authorName}"`}
+		customPageTitle={pageTitle}
+		customPageDescription={pageDescription}
 		customSeoMeta={{
-			title: `${authorName} | Souptik's Blog`,
-			description: `Know about our user "${authorName}"`,
+			title: pageTitle,
+			description: pageDescription,
 			siteName: "Souptik's Blog"
 		}}
 		displayWPNotice={displayWPNotice}
+		noindex={! blogs?.length}
 		>
 			<Head>
-		  		<title>{`${authorName} | Souptik's Blog`}</title>
+		  		<title>{pageTitle}</title>
 			</Head>
+			{isSiteAuthor && <JsonLd data={getProfileSchema()} />}
 			<Box px="10%" className="container">
-				<Heading fontWeight="600" className={styles.b_head}>
+				<Heading as="h1" fontWeight="600" className={styles.b_head}>
 					{StripTags(authorName)}
 				</Heading>
 				<Box className={styles.b_info}>
@@ -231,6 +239,10 @@ export async function getStaticPaths(){
 				node {
 				  slug
 				}
+			  }
+			  pageInfo {
+				endCursor
+				hasNextPage
 			  }
 			}
 		  }

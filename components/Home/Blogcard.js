@@ -35,7 +35,7 @@ export default function Blogcard({ data, styles, ...rest }) {
 			<Box className={styles.blog_category}>
 				<Categories categories={data?.categories?.edges ?? []} keyPrefix={slug} />
 			</Box>
-			<Link href={`/blog/${slug}`} legacyBehavior>
+			<Link href={`/blog/${slug}`} legacyBehavior passHref>
 				<ChakraLink style={{textDecoration: 'none'}}>
 					<Box className={styles.blog} {...rest}>
 						<Heading fontWeight="300" className={styles.b_head}>

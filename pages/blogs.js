@@ -7,7 +7,11 @@ import BlogList from '../components/BlogList';
 import Search from '../components/Home/Search';
 import Layout from '../components/Layout';
 import client from '../src/apollo/Client';
+import { AUTHOR_NAME } from '../src/seo';
 import styles from '../styles/Blogs.module.css';
+
+const PAGE_TITLE = `Blogs | ${AUTHOR_NAME}`;
+const PAGE_DESCRIPTION = `Blog posts by ${AUTHOR_NAME} on WordPress, JavaScript, DevOps, AI-assisted coding, and life.`;
 
 export default function Blogs({posts, displayWPNotice, seoData}) {
   const loadMore = () => {
@@ -47,11 +51,11 @@ export default function Blogs({posts, displayWPNotice, seoData}) {
 
   return (
     <Layout
-      customPageTitle={seoData?.openGraph?.frontPage?.title}
-      customPageDescription={seoData?.openGraph?.frontPage?.description}
+      customPageTitle={PAGE_TITLE}
+      customPageDescription={PAGE_DESCRIPTION}
       customSeoMeta={{
-        title: seoData?.openGraph?.frontPage?.title,
-        description: seoData?.openGraph?.frontPage?.description,
+        title: PAGE_TITLE,
+        description: PAGE_DESCRIPTION,
         siteName: "Souptik's Blog",
         imageURL: seoData?.openGraph?.frontPage?.image?.link
       }}
@@ -61,11 +65,11 @@ export default function Blogs({posts, displayWPNotice, seoData}) {
       displayWPNotice={displayWPNotice}
     >
       <Head>
-        <title>{"Blogs | Souptik's Blog"}</title>
+        <title>{PAGE_TITLE}</title>
       </Head>
       <Box className={styles.firstSec} id={styles.firstSec_i}>
         <Box className={styles.intro}>
-          <Heading className={styles.pageTitle}>
+          <Heading as="h1" className={styles.pageTitle}>
             Blogs
           </Heading>
           <Container

@@ -5,9 +5,9 @@ import Layout from "../components/Layout";
 export default function FourOhFour() {
 
 	return (
-		<Layout>
+		<Layout noindex>
 			<Head>
-		  		<title>{"Souptik' Blog | 404"}</title>
+		  		<title>{"404 | Souptik's Blog"}</title>
 			</Head>
 			<Box color="white" display="flex" alignItems="center" justifyContent="center">
 				<Box textAlign="center" fontSize="20px" fontWeight="600" letterSpacing="7px">404 | Page Not Found</Box>

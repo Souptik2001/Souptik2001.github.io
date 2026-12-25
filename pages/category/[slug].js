@@ -8,6 +8,7 @@ import client from "../../src/apollo/Client";
 import StripTags from '../../src/escaping/StripTags';
 import Search from '../../components/Home/Search';
 import BlogList from '../../components/BlogList';
+import { AUTHOR_NAME } from '../../src/seo';
 import styles from '../../styles/Blogs.module.css';
 
 export default function Category({posts, displayWPNotice, seoData, slug, name}) {
@@ -50,27 +51,31 @@ export default function Category({posts, displayWPNotice, seoData, slug, name}) 
 		setBlogs(posts.data.posts.edges);
 	}, [posts.data.posts.edges]);
 
+	const pageTitle = `${name} posts | ${AUTHOR_NAME}`;
+	const pageDescription = `Blog posts about ${name} by ${AUTHOR_NAME}.`;
+
 	return (
 	  <Layout
-	  customPageTitle={seoData?.openGraph?.frontPage?.title}
-	  customPageDescription={seoData?.openGraph?.frontPage?.description}
+	  customPageTitle={pageTitle}
+	  customPageDescription={pageDescription}
 	  customSeoMeta={{
-		title: seoData?.openGraph?.frontPage?.title,
-		description: seoData?.openGraph?.frontPage?.description,
-		siteName: "Souptik's Blog | Category: " + name,
+		title: pageTitle,
+		description: pageDescription,
+		siteName: "Souptik's Blog",
 		imageURL: seoData?.openGraph?.frontPage?.image?.link
 	  }}
 	  data={{
 		link: `${process.env.NEXT_PUBLIC_BACKEND_URL}/category/${slug}`,
 	  }}
 	  displayWPNotice={displayWPNotice}
+	  noindex={posts.data.posts.edges.length === 0}
 	  >
 		<Head>
-		  <title>{"Souptik's Blog | Category: " + name}</title>
+		  <title>{pageTitle}</title>
 		</Head>
 		<Box className={styles.firstSec} id={styles.firstSec_i}>
 		  <Box className={styles.intro}>
-			  <Heading className={styles.pageTitle}>
+			  <Heading as="h1" className={styles.pageTitle}>
 				Category: {StripTags(name)}
 			  </Heading>
 			  <Container

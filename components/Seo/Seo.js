@@ -1,76 +1,56 @@
 import he from 'he';
 import { NextSeo } from 'next-seo';
-
+import { useRouter } from 'next/router';
+import { DEFAULT_DESCRIPTION, DEFAULT_IMAGE, SITE_NAME, TWITTER_HANDLE, getCanonicalUrl } from '../../src/seo';
 
 const Seo = ({
-    seo,
-    customPageTitle,
+	seo,
+	customPageTitle,
 	customPageDescription,
-    customSeoMeta,
-    customPublishedTime,
+	customSeoMeta,
+	customPublishedTime,
+	noindex = false,
 }) => {
 
-	let frontendURL = process.env.NEXT_PUBLIC_ORIGIN ?? "https://souptik.dev";
+	const router = useRouter();
+	const canonicalUrl = getCanonicalUrl(router?.asPath);
 
-	let title = customPageTitle ?? seo?.title;
-	let description = customPageDescription ?? seo?.metaDesc;
-	let ogTitle = customSeoMeta?.title ?? seo?.opengraphTitle;
-	let ogDesc = customSeoMeta?.description ?? seo?.opengraphDescription;
-	let ogSiteName = customSeoMeta?.siteName ?? seo?.opengraphSiteName;
-	let ogImage = null;
-	if(customSeoMeta?.imageURL) {
-		ogImage = [
-			{
-				url: customSeoMeta?.imageURL,
-				width: 1280,
-				height: 720
-			}
-		];
-	}else if(seo?.opengraphImage){
-		ogImage = [
-			{
-				url: seo?.opengraphImage?.sourceUrl,
-				width: 1280,
-				height: 720
-			}
-		];
-	} else {
-		ogImage = [
-			{
-				url: frontendURL + "/icon.webp",
-				width: 1280,
-				height: 720
-			}
-		]
-	}
-
-	let ogURL = customSeoMeta?.url ?? ( seo?.opengraphUrl ? seo?.opengraphUrl.replace(process.env.NEXT_PUBLIC_BACKEND_URL, frontendURL) : frontendURL );
+	// Yoast returns empty strings (not null) for unset fields, hence `||` instead of `??`.
+	const title = he.decode(customPageTitle || seo?.title || SITE_NAME);
+	const description = he.decode(customPageDescription || seo?.metaDesc || seo?.opengraphDescription || DEFAULT_DESCRIPTION);
+	const ogTitle = he.decode(customSeoMeta?.title || seo?.opengraphTitle || title);
+	const ogDescription = he.decode(customSeoMeta?.description || seo?.opengraphDescription || description);
+	const ogSiteName = he.decode(customSeoMeta?.siteName || seo?.opengraphSiteName || SITE_NAME);
+	const contentImage = customSeoMeta?.imageURL || seo?.opengraphImage?.sourceUrl;
+	const isHidden = noindex || seo?.metaRobotsNoindex === 'noindex';
 
 	return (
 		<NextSeo
-			title={(title) ? he.decode(title) : 'Souptik\'s Blog'}
-			description={(description) ? he.decode(description) : 'Read quality technology blogs.'}
-			canonical=''
+			title={title}
+			description={description}
+			// A canonical on a noindexed page sends search engines conflicting signals.
+			canonical={isHidden ? undefined : canonicalUrl}
+			noindex={isHidden}
+			robotsProps={{ maxImagePreview: 'large', maxSnippet: -1, maxVideoPreview: -1 }}
 			openGraph={{
-                type: seo?.opengraphType || 'website',
-                locale: seo?.opengraphLocale || 'en_US',
-				title: (ogTitle) ? he.decode(ogTitle) : 'Souptik\'s Blog',
-				description: (ogDesc) ? he.decode(ogDesc) : 'Read quality technology blogs.',
-				url: (ogURL) ? ogURL : '',
-				site_name: (ogSiteName) ? he.decode(ogSiteName) : 'Souptik\'s Blog',
-				images: ogImage,
+				type: seo?.opengraphType || 'website',
+				locale: seo?.opengraphLocale || 'en_US',
+				title: ogTitle,
+				description: ogDescription,
+				url: canonicalUrl,
+				site_name: ogSiteName,
+				images: [ contentImage ? { url: contentImage } : DEFAULT_IMAGE ],
 				article: {
 					publishedTime: customPublishedTime || (seo?.opengraphPublishedTime ?? ''),
-                    modifiedTime: seo?.opengraphModifiedTime ?? ''
+					modifiedTime: seo?.opengraphModifiedTime ?? ''
 				}
-
 			}}
 			twitter={{
-                handle: '@datta_souptik',
-                site: 'Souptik\'s Blog',
-                cardType: 'summary_large_image'
-            }}
-	  />
+				handle: TWITTER_HANDLE,
+				site: TWITTER_HANDLE,
+				cardType: contentImage ? 'summary_large_image' : 'summary'
+			}}
+		/>
 	);
 
 }

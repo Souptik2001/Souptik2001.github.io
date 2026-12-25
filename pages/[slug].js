@@ -8,6 +8,7 @@ import Layout from "../components/Layout";
 import client from "../src/apollo/Client";
 import StripTags from '../src/escaping/StripTags';
 import { doesSlugMatchesCustomPage } from '../src/helper-functions';
+import { AUTHOR_NAME } from '../src/seo';
 import styles from '../styles/Blog.module.css';
 
 export default function Blog({frontend, displayWPNotice, slug}) {
@@ -19,10 +20,10 @@ export default function Blog({frontend, displayWPNotice, slug}) {
 		displayWPNotice={displayWPNotice}
 		>
 			<Head>
-		  		<title>{`${he.decode(frontend?.data?.page?.title ?? '')} | Souptik's Blog`}</title>
+		  		<title>{`${he.decode(frontend?.data?.page?.title ?? '')} | ${AUTHOR_NAME}`}</title>
 			</Head>
 			<Box px="10%" className="container">
-				<Heading fontWeight="600" className={styles.b_head}>
+				<Heading as="h1" fontWeight="600" className={styles.b_head}>
 					{StripTags(frontend?.data?.page?.title)}
 				</Heading>
 				<Box  marginTop="40px" display="flex" flexDirection="row" justifyContent="center" alignItems="center">

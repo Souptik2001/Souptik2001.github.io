@@ -13,7 +13,7 @@ export default function Categories({ categories, keyPrefix }) {
 			categories.map((item, index) => {
 			  // The index will not change dynamically. So, safe to use index.
 			  return (
-				<Link key={`key-${keyPrefix}-${index}`} href={`/category/${item.node.slug}`} legacyBehavior>
+				<Link key={`key-${keyPrefix}-${index}`} href={`/category/${item.node.slug}`} legacyBehavior passHref>
 					<ChakraLink style={{textDecoration: 'none'}}>
 						<span className={styles.category_pill}>
 							<em>{item.node.name}</em>

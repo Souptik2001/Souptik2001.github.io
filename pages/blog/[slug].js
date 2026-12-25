@@ -5,10 +5,12 @@ import he from 'he';
 import Head from "next/head";
 import Link from 'next/link';
 import ParseBlock from '../../components/GutenbergParser/ParseBlock';
+import JsonLd from '../../components/Seo/JsonLd';
 import Layout from "../../components/Layout";
 import client from "../../src/apollo/Client";
 import StripTags from '../../src/escaping/StripTags';
 import { doesSlugMatchesCustomPage } from '../../src/helper-functions';
+import { AUTHOR_NAME, getArticleSchema } from '../../src/seo';
 import styles from '../../styles/Blog.module.css';
 import Categories from '../../components/Categories';
 
@@ -41,6 +43,19 @@ export default function Blog({frontend, displayWPNotice, slug}) {
 
 	}
 
+	const post = frontend?.data?.post;
+
+	const articleSchema = getArticleSchema({
+		title: StripTags(post?.title ?? ''),
+		description: he.decode(post?.seo?.metaDesc || post?.seo?.opengraphDescription || ''),
+		slug,
+		publishedTime: post?.seo?.opengraphPublishedTime,
+		modifiedTime: post?.seo?.opengraphModifiedTime,
+		imageUrl: post?.seo?.opengraphImage?.sourceUrl || post?.featuredImage?.node?.sourceUrl,
+		authorName,
+		authorSlug: post?.author?.node?.slug,
+	});
+
 	return(
 		<Layout
 		data={frontend?.data?.post}
@@ -48,14 +63,15 @@ export default function Blog({frontend, displayWPNotice, slug}) {
 		displayWPNotice={displayWPNotice}
 		>
 			<Head>
-		  		<title>{`${he.decode(frontend?.data?.post?.title ?? '')} | Souptik's Blog`}</title>
+		  		<title>{`${he.decode(frontend?.data?.post?.title ?? '')} | ${AUTHOR_NAME}`}</title>
 			</Head>
+			<JsonLd data={articleSchema} />
 			<Box px="10%" className="container">
-				<Heading fontWeight="300" className={styles.b_head}>
+				<Heading as="h1" fontWeight="300" className={styles.b_head}>
 					{StripTags(frontend?.data?.post?.title)}
 				</Heading>
 				<Box className={styles.b_info}>
-					Posted by <Link href={`/user/${frontend?.data?.post?.author?.node?.slug}`} legacyBehavior><ChakraLink fontWeight="600" __css={{ transition: "1s" }} _hover={authorNameHoverCSS}>{authorName}</ChakraLink></Link> on {parseDate(frontend?.data?.post?.date)}
+					Posted by <Link href={`/user/${frontend?.data?.post?.author?.node?.slug}`} legacyBehavior passHref><ChakraLink fontWeight="600" __css={{ transition: "1s" }} _hover={authorNameHoverCSS}>{authorName}</ChakraLink></Link> on {parseDate(frontend?.data?.post?.date)}
 				</Box>
 				<Box className={styles.b_categories}>
 					<Categories categories={frontend?.data?.post?.categories?.edges ?? []} />
@@ -190,6 +206,10 @@ export async function getStaticPaths(){
 				node {
 				  slug
 				}
+			  }
+			  pageInfo {
+				endCursor
+				hasNextPage
 			  }
 			}
 		  }
