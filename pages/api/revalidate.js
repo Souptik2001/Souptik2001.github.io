@@ -13,9 +13,12 @@ export default async function handler(req, res) {
 
 		try {
 
-			await res.revalidate(req.query.endpoint);
-
-			await revalidateLists(res, req.query.endpoint);
+			try {
+				await withRetry(() => res.revalidate(req.query.endpoint));
+			} finally {
+				// The lists read from WordPress, not from the page above, so they can be refreshed even if it failed.
+				await revalidateLists(res, req.query.endpoint);
+			}
 
 			return res.json({ revalidated: true });
 
@@ -55,6 +58,27 @@ export default async function handler(req, res) {
 
 }
 
+// A refresh can fail for a moment, e.g. when WordPress is slow to answer, so it is worth repeating.
+async function withRetry(action, attempts = 3) {
+
+	for (let attempt = 1; ; attempt++) {
+
+		try {
+			return await action();
+		} catch (err) {
+
+			if (attempt >= attempts) {
+				throw err;
+			}
+
+			await new Promise((resolve) => setTimeout(resolve, attempt * 1000));
+
+		}
+
+	}
+
+}
+
 // Refreshes the lists a post appears in. A failure here must not fail the refresh of the post itself.
 async function revalidateLists(res, endpoint) {
 
@@ -68,7 +92,7 @@ async function revalidateLists(res, endpoint) {
 
 	try {
 
-		const { data } = await client.query({
+		const { data } = await withRetry(() => client.query({
 			query: gql`
 				query fetchPostCategories($slug: ID!) {
 					post(id: $slug, idType: SLUG) {
@@ -82,7 +106,7 @@ async function revalidateLists(res, endpoint) {
 			`,
 			variables: { slug },
 			fetchPolicy: 'no-cache',
-		});
+		}));
 
 		data?.post?.categories?.nodes?.forEach((category) => paths.push(`/category/${category.slug}`));
 
@@ -90,7 +114,13 @@ async function revalidateLists(res, endpoint) {
 		console.error('Could not fetch the categories to revalidate', err);
 	}
 
-	await Promise.allSettled(paths.map((path) => res.revalidate(path)));
+	const results = await Promise.allSettled(paths.map((path) => withRetry(() => res.revalidate(path))));
+
+	results.forEach((result, index) => {
+		if (result.status === 'rejected') {
+			console.error(`Could not revalidate ${paths[index]}`, result.reason);
+		}
+	});
 
 }
 
