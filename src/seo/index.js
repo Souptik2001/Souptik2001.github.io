@@ -17,8 +17,9 @@ const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
 // Next's `asPath` can carry a query string or hash, neither of which belongs in a canonical URL.
+// It is also `/index` for the homepage when Vercel regenerates it in the background.
 export const getCanonicalUrl = (asPath = '/') => {
-	const path = asPath.split(/[?#]/)[0].replace(/\/+$/, '');
+	const path = asPath.split(/[?#]/)[0].replace(/\/+$/, '').replace(/^\/index$/, '');
 
 	return `${SITE_URL}${path}`;
 }
