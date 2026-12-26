@@ -3,6 +3,11 @@ import { isEmpty } from "lodash";
 import client from "../../src/apollo/Client";
 import { doesSlugMatchesCustomPage } from "../../src/helper-functions";
 
+// Vercel can stop a function after 10 seconds, which is too short to refresh a post and all its lists.
+export const config = {
+	maxDuration: 60,
+};
+
 export default async function handler(req, res) {
 
 	if (req.query.secret !== process.env.REVALIDATE_SECRET_TOKEN) {
