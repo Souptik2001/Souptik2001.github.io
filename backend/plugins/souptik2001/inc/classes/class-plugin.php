@@ -19,6 +19,13 @@ class Plugin {
 	use Singleton;
 
 	/**
+	 * Frontend paths to refresh at the end of the current request.
+	 *
+	 * @var string[]
+	 */
+	private $endpoints_to_revalidate = [];
+
+	/**
 	 * Construct method.
 	 */
 	protected function __construct() {
@@ -63,6 +70,9 @@ class Plugin {
 		add_action( 'transition_post_status', [ $this, 'handle_post_status_change' ], 10, 3 );
 
 		add_action( 'trashed_post', [ $this, 'trigger_build_hook_deleted_post' ] );
+
+		// Late, so that WordPress has already sent its own output.
+		add_action( 'shutdown', [ $this, 'send_revalidate_requests' ], 100 );
 
 		add_filter( 'graphql_connection_query_args', [ $this, 'change_graphql_query_args' ], 10, 2 );
 
@@ -282,22 +292,49 @@ class Plugin {
 	}
 
 	/**
-	 * Asks the frontend to refresh one of its pages.
+	 * Asks the frontend to refresh one of its pages, once the current request is done.
+	 *
+	 * WordPress saves the tags and the SEO fields after it announces the change, so refreshing
+	 * right away could show the old ones.
 	 *
 	 * @param string $endpoint Frontend path, e.g. `/blog/post-slug`.
 	 */
 	private function revalidate_frontend( $endpoint ) {
 
+		if ( ! in_array( $endpoint, $this->endpoints_to_revalidate, true ) ) {
+			$this->endpoints_to_revalidate[] = $endpoint;
+		}
+
+	}
+
+	/**
+	 * Sends the refresh requests collected during the current request.
+	 */
+	public function send_revalidate_requests() {
+
 		$revalidate_link = get_option( 'revalidate_link', '' );
 
-		if ( empty( $revalidate_link ) ) {
+		if ( empty( $this->endpoints_to_revalidate ) || empty( $revalidate_link ) ) {
 			return;
 		}
 
-		// The link ends with `secret=` and the secret is stored separately. See the settings page.
-		wp_remote_get(
-			$revalidate_link . rawurlencode( get_option( 'revalidate_secret', '' ) ) . '&endpoint=' . $endpoint
-		);
+		// Answers the browser first, so that saving does not wait for the frontend.
+		ignore_user_abort( true );
+
+		if ( function_exists( 'litespeed_finish_request' ) ) {
+			litespeed_finish_request();
+		} elseif ( function_exists( 'fastcgi_finish_request' ) ) {
+			fastcgi_finish_request();
+		}
+
+		foreach ( $this->endpoints_to_revalidate as $endpoint ) {
+			// The link ends with `secret=` and the secret is stored separately. See the settings page.
+			wp_remote_get(
+				$revalidate_link . rawurlencode( get_option( 'revalidate_secret', '' ) ) . '&endpoint=' . $endpoint
+			);
+		}
+
+		$this->endpoints_to_revalidate = [];
 
 	}
 
@@ -391,18 +428,13 @@ class Plugin {
 	}
 
 	/**
-	 * Fires build hook for that page when changing its status.
+	 * Fires build hook for that page when it is published, unpublished or edited while published.
 	 *
 	 * @param string  $new_status New status.
 	 * @param string  $old_status Old Status.
 	 * @param WP_Post $post Post.
 	 */
 	public function handle_post_status_change( $new_status, $old_status, $post ) {
-
-		if ( $new_status === $old_status ) {
-			// Condition where status is not changing.
-			return;
-		}
 
 		if ( ! in_array( $post->post_type, [ 'post', 'page' ], true ) || ! in_array( 'publish', [ $new_status, $old_status ], true ) ) {
 			// Revisions, menus, drafts etc. are not visible on the frontend.
