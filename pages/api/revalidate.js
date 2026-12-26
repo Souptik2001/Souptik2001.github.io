@@ -93,7 +93,15 @@ async function revalidateLists(res, endpoint) {
 		return;
 	}
 
-	const paths = ['/blogs'];
+	await Promise.all([
+		revalidatePaths(res, ['/blogs']),
+		getCategoryPaths(slug).then((paths) => revalidatePaths(res, paths)),
+		getPostListPagePaths().then((paths) => revalidatePaths(res, paths)),
+	]);
+
+}
+
+async function getCategoryPaths(slug) {
 
 	try {
 
@@ -113,11 +121,49 @@ async function revalidateLists(res, endpoint) {
 			fetchPolicy: 'no-cache',
 		}));
 
-		data?.post?.categories?.nodes?.forEach((category) => paths.push(`/category/${category.slug}`));
+		return data?.post?.categories?.nodes?.map((category) => `/category/${category.slug}`) ?? [];
 
 	} catch (err) {
 		console.error('Could not fetch the categories to revalidate', err);
+		return [];
 	}
+
+}
+
+// Finds the pages that show a list of posts, e.g. Engineering Notes. All of them are refreshed, and not only
+// the ones listing the post's current tags, because the post may have just been removed from a list.
+async function getPostListPagePaths() {
+
+	try {
+
+		const { data } = await withRetry(() => client.query({
+			query: gql`
+				query fetchPostListPages {
+					pages(first: 100) {
+						nodes {
+							slug
+							blocksJSON
+						}
+					}
+				}
+			`,
+			fetchPolicy: 'no-cache',
+		}));
+
+		return (data?.pages?.nodes ?? [])
+			.filter(({ slug, blocksJSON }) => !doesSlugMatchesCustomPage(slug) && hasPostList(JSON.parse(blocksJSON ?? '[]')))
+			.map(({ slug }) => `/${slug}`);
+
+	} catch (err) {
+		console.error('Could not fetch the pages to revalidate', err);
+		return [];
+	}
+
+}
+
+const hasPostList = (blocks) => blocks?.some((block) => block.name === 'core/query' || hasPostList(block.innerBlocks)) ?? false;
+
+async function revalidatePaths(res, paths) {
 
 	const results = await Promise.allSettled(paths.map((path) => withRetry(() => res.revalidate(path))));
 
