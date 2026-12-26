@@ -62,7 +62,6 @@ export default function Category({posts, displayWPNotice, seoData, slug, name}) 
 	  customSeoMeta={{
 		title: pageTitle,
 		description: pageDescription,
-		siteName: "Souptik's Blog",
 		imageURL: seoData?.openGraph?.frontPage?.image?.link
 	  }}
 	  data={{

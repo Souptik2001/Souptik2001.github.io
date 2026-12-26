@@ -80,7 +80,6 @@ export default function User({user, displayWPNotice, slug}) {
 		customSeoMeta={{
 			title: pageTitle,
 			description: pageDescription,
-			siteName: "Souptik's Blog"
 		}}
 		displayWPNotice={displayWPNotice}
 		noindex={! blogs?.length}

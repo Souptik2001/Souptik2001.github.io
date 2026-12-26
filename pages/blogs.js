@@ -57,7 +57,6 @@ export default function Blogs({posts, displayWPNotice, seoData}) {
       customSeoMeta={{
         title: PAGE_TITLE,
         description: PAGE_DESCRIPTION,
-        siteName: "Souptik's Blog",
         imageURL: seoData?.openGraph?.frontPage?.image?.link
       }}
       data={{

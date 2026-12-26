@@ -56,7 +56,7 @@ const Footer = (props) => {
 			</Flex>
 			<Flex textAlign="center" width="100%" flexDirection={["column", null, null, null, "row"]} justifyContent="space-between" alignItems="center">
 				<Box textAlign="center" width={["100%", null, null, null, "100%"]} fontWeight="600" fontSize="16px" lineHeight="32px" color="var(--site-text)">
-					Built with 💻 by <Link isExternal href="https://www.linkedin.com/in/souptik-datta/">Souptik</Link>
+					Built with 💻 by <Link href="/">Souptik Datta</Link>
 				</Box>
 			</Flex>
 	  </Flex>

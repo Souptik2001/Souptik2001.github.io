@@ -8,7 +8,8 @@ import Layout from "../components/Layout";
 import client from "../src/apollo/Client";
 import StripTags from '../src/escaping/StripTags';
 import { doesSlugMatchesCustomPage } from '../src/helper-functions';
-import { AUTHOR_NAME } from '../src/seo';
+import { AUTHOR_NAME, getProfileSchema } from '../src/seo';
+import JsonLd from '../components/Seo/JsonLd';
 import { REVALIDATE_SECONDS, notFoundResult } from '../src/isr';
 import styles from '../styles/Blog.module.css';
 
@@ -25,6 +26,7 @@ export default function Blog({frontend, displayWPNotice, slug}) {
 			<Head>
 		  		<title>{pageTitle.includes(AUTHOR_NAME) ? pageTitle : `${pageTitle} | ${AUTHOR_NAME}`}</title>
 			</Head>
+			{slug === 'about' && <JsonLd data={getProfileSchema('/about')} />}
 			<Box px="10%" className="container">
 				<Heading as="h1" fontWeight="600" className={styles.b_head}>
 					{StripTags(frontend?.data?.page?.title)}

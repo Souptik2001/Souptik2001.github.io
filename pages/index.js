@@ -148,7 +148,6 @@ export default function Home({posts, displayWPNotice, seoData}) {
       customSeoMeta={{
         title: HOME_TITLE,
         description: DEFAULT_DESCRIPTION,
-        siteName: "Souptik's Blog",
         imageURL: seoData?.openGraph?.frontPage?.image?.link
       }}
       data={{
@@ -174,12 +173,12 @@ export default function Home({posts, displayWPNotice, seoData}) {
           </Box>
 
           <Box className={styles.heroCopy}>
-            <Text className={styles.eyebrow}>Souptik Datta</Text>
-            <Heading as="h1" className={styles.heroTitle}>
+            <Text as="h1" className={styles.eyebrow}>Souptik Datta</Text>
+            <Heading as="p" className={styles.heroTitle}>
               My little corner on the internet.
             </Heading>
             <Text className={styles.heroText}>
-              A place for the things I build, fly, film, and keep tinkering with. <Text as="span" className="souptik-elegant-highlight">Software</Text>, <Text as="span" className="souptik-elegant-highlight">self-hosted setups</Text>, <Text as="span" className="souptik-elegant-highlight">hardware experiments</Text>, <Text as="span" className="souptik-elegant-highlight">FPV</Text>, and <Text as="span" className="souptik-elegant-highlight">the visual work</Text> that is slowly taking shape around them.
+              Hi, I&apos;m Souptik Datta, a product engineer at TeamUpdraft. This is a place for the things I build, fly, film, and keep tinkering with. <Text as="span" className="souptik-elegant-highlight">Software</Text>, <Text as="span" className="souptik-elegant-highlight">self-hosted setups</Text>, <Text as="span" className="souptik-elegant-highlight">hardware experiments</Text>, <Text as="span" className="souptik-elegant-highlight">FPV</Text>, and <Text as="span" className="souptik-elegant-highlight">the visual work</Text> that is slowly taking shape around them.
             </Text>
             <Flex className={styles.heroActions}>
               {

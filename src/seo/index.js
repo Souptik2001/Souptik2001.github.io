@@ -1,10 +1,10 @@
 export const SITE_URL = (process.env.NEXT_PUBLIC_ORIGIN || 'https://souptik.dev').replace(/\/+$/, '');
-export const SITE_NAME = "Souptik's Blog";
 export const AUTHOR_NAME = 'Souptik Datta';
+export const SITE_NAME = AUTHOR_NAME;
 export const AUTHOR_SLUG = 'souptik';
 export const TWITTER_HANDLE = '@souptik_2001';
 export const HOME_TITLE = "Souptik Datta | Souptik's Little Corner on the Internet";
-export const DEFAULT_DESCRIPTION = 'Souptik Datta is a software engineer writing about WordPress, web engineering, DevOps, self-hosted hardware, FPV drones, and filmmaking.';
+export const DEFAULT_DESCRIPTION = 'Souptik Datta is a product engineer at TeamUpdraft, writing about WordPress, web engineering, DevOps, self-hosted hardware, FPV drones, and filmmaking.';
 
 export const DEFAULT_IMAGE = {
 	url: `${SITE_URL}/profile-google-photo.jpg`,
@@ -35,6 +35,7 @@ const personSchema = {
 	worksFor: {
 		'@type': 'Organization',
 		name: 'TeamUpdraft',
+		url: 'https://teamupdraft.com/',
 	},
 	knowsAbout: ['WordPress', 'Next.js', 'Web engineering', 'DevOps', 'Self-hosting', 'FPV drones', 'Filmmaking'],
 	sameAs: [
@@ -43,6 +44,9 @@ const personSchema = {
 		'https://www.youtube.com/@souptik2001',
 		'https://www.instagram.com/souptik_2001/',
 		'https://x.com/souptik_2001',
+		'https://profiles.wordpress.org/souptik/',
+		'https://bengaluru.wordcamp.org/2026/speaker/souptik-datta/',
+		'https://souptik2001.itch.io/',
 	],
 };
 
@@ -51,7 +55,7 @@ const websiteSchema = {
 	'@id': WEBSITE_ID,
 	url: SITE_URL,
 	name: SITE_NAME,
-	alternateName: ["Souptik's Little Corner on the Internet", AUTHOR_NAME],
+	alternateName: ['Souptik', "Souptik's Little Corner on the Internet", "Souptik's Blog"],
 	inLanguage: 'en-US',
 	publisher: { '@id': PERSON_ID },
 };
@@ -61,10 +65,10 @@ export const getHomeSchema = () => ({
 	'@graph': [websiteSchema, personSchema],
 });
 
-export const getProfileSchema = () => ({
+export const getProfileSchema = (path = `/user/${AUTHOR_SLUG}`) => ({
 	'@context': 'https://schema.org',
 	'@type': 'ProfilePage',
-	url: `${SITE_URL}/user/${AUTHOR_SLUG}`,
+	url: `${SITE_URL}${path}`,
 	mainEntity: personSchema,
 });
 

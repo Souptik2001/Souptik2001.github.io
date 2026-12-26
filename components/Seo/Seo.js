@@ -20,7 +20,8 @@ const Seo = ({
 	const description = he.decode(customPageDescription || seo?.metaDesc || seo?.opengraphDescription || DEFAULT_DESCRIPTION);
 	const ogTitle = he.decode(customSeoMeta?.title || seo?.opengraphTitle || title);
 	const ogDescription = he.decode(customSeoMeta?.description || seo?.opengraphDescription || description);
-	const ogSiteName = he.decode(customSeoMeta?.siteName || seo?.opengraphSiteName || SITE_NAME);
+	// Google picks the site name from these, so every page has to use the same one.
+	const ogSiteName = SITE_NAME;
 	const contentImage = customSeoMeta?.imageURL || seo?.opengraphImage?.sourceUrl;
 	const isHidden = noindex || seo?.metaRobotsNoindex === 'noindex';
 
