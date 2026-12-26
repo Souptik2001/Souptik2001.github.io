@@ -4,6 +4,13 @@ import { useState } from "react";
 import { BiCopy } from 'react-icons/bi';
 import { BsCheckAll } from 'react-icons/bs';
 
+// Returns the plain code from the saved markup, `<pre class="wp-block-code"><code>…</code></pre>`.
+const getCodeContent = (markup = '') => {
+	const code = markup.match(/<code[^>]*>([\s\S]*)<\/code>/)?.[1] ?? '';
+
+	return he.decode(code.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ''));
+};
+
 const Code = ({block, ...props}) => {
 
 	const toast = useToast();
@@ -11,12 +18,9 @@ const Code = ({block, ...props}) => {
 	const [displayCopyIcon, setDisplayCopyIcon] = useState(false);
 	const [copied, setCopied] = useState(false);
 
-	const regex = /<pre class="wp-block-code"><code>(.*)<\/code><\/pre>/gms;
-	const matches = block.saveContent.replace(/(\r\n|\n|\r)/gm, "").match(regex);
+	const codeContent = getCodeContent(block.saveContent);
 
-	if (matches.length === 0) return;
-
-	const codeContent = matches[0];
+	if (!codeContent) return null;
 
 	return (
 		<Box
@@ -30,7 +34,7 @@ const Code = ({block, ...props}) => {
 		borderRadius="5px"
 		cursor="copy"
 		onClick={() => {
-			navigator.clipboard.writeText(he.decode(codeContent));
+			navigator.clipboard.writeText(codeContent);
 			setCopied(true);
 			toast({
 				title: 'Copied to clipboard.',
@@ -54,7 +58,7 @@ const Code = ({block, ...props}) => {
 		position="relative"
 		{...props}
 		>
-			<code style={{ whiteSpace: 'pre-line' }} className="no-code-style">{he.decode(codeContent)}</code>
+			<code style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }} className="no-code-style">{codeContent}</code>
 			<Box
 			display="flex"
 			justifyContent="center"
