@@ -17,6 +17,7 @@ function setup(): void {
 	add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\\enqueue_styles' );
 	add_action( 'enqueue_block_assets', __NAMESPACE__ . '\\enqueue_format_styles' );
 	add_action( 'enqueue_block_editor_assets', __NAMESPACE__ . '\\enqueue_editor_assets' );
+	add_filter( 'get_site_icon_url', __NAMESPACE__ . '\\use_frontend_icon', 10, 2 );
 }
 
 /**
@@ -64,4 +65,16 @@ function enqueue_editor_assets() {
 		$asset['version'],
 		true
 	);
+}
+
+/**
+ * Uses the same icon as the frontend.
+ *
+ * @param string $url  Site icon URL.
+ * @param int    $size Requested size in pixels.
+ *
+ * @return string
+ */
+function use_frontend_icon( $url, $size ) {
+	return get_stylesheet_directory_uri() . '/assets/images/' . ( $size <= 48 ? 'sun-s.png' : 'sun-s-512.png' );
 }
