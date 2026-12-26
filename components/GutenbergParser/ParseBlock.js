@@ -261,7 +261,7 @@ const ParseBlock = ({blocks, depth, searchComponent, extra}) => {
 				break;
 			case 'core/code':
 				elements.push(
-					<Code key={key} block={block} />
+					<Code key={key} block={block} mb={customAttributes.mb} mt={customAttributes.mt} mr={customAttributes.mr} ml={customAttributes.ml} />
 				)
 				break;
 			case 'core/html':
